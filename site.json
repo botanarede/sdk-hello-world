@@ -1,0 +1,84 @@
+{
+  "site": {
+    "locale": "pt-BR",
+    "timeZone": "America/Bahia",
+    "title": "Botanarede SDK — Hello World",
+    "baseUrl": "https://example.com",
+    "description": "Consumidor vivo e canário do Botanarede SDK: site declarativo renderizado pela CLI botanarede.",
+    "nav": [
+      {
+        "label": "Início",
+        "href": "/"
+      }
+    ],
+    "colors": {
+      "bg": "#f7f5ef",
+      "surface": "#ffffff",
+      "text": "#1c2420",
+      "textMuted": "#5c6a63",
+      "accent": "#1e7a4f",
+      "accentHover": "#16603d",
+      "accentContrast": "#ffffff",
+      "border": "#d9e2dc"
+    }
+  },
+  "tenant": {
+    "tenantId": "hello-world",
+    "name": "Hello, world",
+    "features": {},
+    "layouts": [
+      {
+        "id": "site",
+        "slots": [
+          {
+            "id": "main"
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "version": "1",
+      "createdAt": "2026-12-15T16:25:00.000Z"
+    },
+    "pages": [
+      {
+        "id": "home",
+        "route": "/",
+        "title": "Hello, world",
+        "layoutId": "site",
+        "sections": [
+          {
+            "id": "intro",
+            "type": "TextMedia",
+            "slot": "main",
+            "props": {
+              "heading": "Hello, world",
+              "paragraphs": [
+                "Esta página é declarativa: todo o conteúdo vive em site.json, como documento do tenant, e o Botanarede SDK valida, resolve os componentes e renderiza uma pasta estática.",
+                "O motor embute React no render e na hidratação; o projeto consumidor declara só @botanarede/sdk e zod. Este repo é o canário: se uma versão nova da SDK quebra um consumidor real, quebra aqui primeiro."
+              ],
+              "tags": [
+                "declarativo",
+                "canário",
+                "tenant-agnostic"
+              ]
+            }
+          },
+          {
+            "id": "cta",
+            "type": "CtaBanner",
+            "slot": "main",
+            "props": {
+              "title": "Pronto para o próximo passo",
+              "lines": [
+                "Edite site.json, rode botanarede build e sirva a pasta out/ em qualquer host estático."
+              ],
+              "ctaLabel": "Voltar ao início",
+              "ctaHref": "/"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
