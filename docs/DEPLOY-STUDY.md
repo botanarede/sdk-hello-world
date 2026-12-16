@@ -511,3 +511,90 @@ its own PR (§3.4).
 7. Stop ignoring `vendor/*.tgz` in this repository (separate PR here).
 8. Restore CI ([sdk#14](https://github.com/botanarede/sdk/issues/14)) before
    the first deploy story; until then no SDK PR can merge.
+
+### 6.6 Owner decisions and execution rules (2026-12-16)
+
+The owner approved the order and the answers to §6.5 proposed in review,
+with the adjustments in this section. Question 8 is resolved:
+`botanarede/sdk` CI runs on the self-hosted runner `botanarede-vps-1`
+(sdk PR 15 merged), Story 21.5 is merged (sdk PR 13), and release 0.1.3 is
+merged (sdk PR 16, `main` `2057cf6`). No `v*` tag exists and npm publish
+stays paused (Story 22.4).
+
+Decisions:
+
+1. The ADR narrowing the SDK API rule for `./deploy` is approved and lives
+   in the SDK repository under `docs/adr/`.
+2. `HostPublisher` stays untouched by this work; its future is a separate
+   story. `./deploy` does not depend on it.
+3. No `botanarede deploy` CLI subcommand in the first release: library
+   subpath first, proven from this consumer.
+4. Private forks are allowed for SDK changes, but fork pull-request
+   workflows never run automatically on the self-hosted runner. A maintainer
+   reads the diff first and approves each run manually, especially when a
+   workflow file changes.
+5. Vendored tarball, not GitHub Packages. No npm dist-tag, no GitHub
+   Release and no `v*` tag: each counts as a publish or triggers
+   `release.yml`.
+6. Snapshot tarballs are named `botanarede-sdk-<version>-<shortsha>.tgz`,
+   so two builds of one version are told apart by name, SHA-256 and commit.
+7. This repository stops ignoring `vendor/*.tgz` as part of the tarball
+   pull request below.
+8. CI is restored on the self-hosted runner, as recorded above.
+
+Order of work: (1) this record; (2) the current tarball and its `.sha256`
+committed in this repository, with a smoke check of the hash, as a pull
+request; (3) Story 0 in `botanarede/sdk` — the ADR plus a contract-only
+`./deploy` entry — as a draft pull request. Then pure generators with
+golden tests, then one adapter at a time (Cloudflare, GitHub Pages, Netlify
+last because of credits). The platform-side boundary rule is needed only
+before that consumer takes a tarball that contains `deploy`.
+
+**Tarball handling.** Source of truth is `botanarede/sdk` `main`; version
+0.1.3 is at commit `2057cf6`. A consumer without other access builds from a
+pinned commit (`pnpm install --frozen-lockfile`, `pnpm build`, `npm pack`),
+renames the file as in decision 6, writes the `.sha256` next to it in
+`sha256sum` output format, and commits both under `vendor/`, pinned with a
+`file:` dependency and the pnpm lockfile integrity. The build is not
+byte-reproducible today: declaration member order varies between builds
+while runtime files are identical. The committed `.sha256` therefore pins
+the committed file; consumers verify with `sha256sum -c` and never compare
+against a fresh rebuild. Deterministic declarations are a later SDK fix.
+
+**Security boundary (absolute, also for the future public repository).**
+The SDK holds only contracts and the non-API engine parts. No platform
+details of any kind go into the SDK, this repository, docs, tests,
+fixtures, commit messages or pull-request text. `./deploy` is for
+self-hosting users only and is never imported by the platform. Credentials
+come only from the user's own environment and are read by the host CLIs
+themselves, never by SDK code. Synthetic data only (for example `tenant-a`
+and `example.com`). If a task seems to need a platform detail, stop and ask
+in the pull request; do not guess or copy from elsewhere. Host CLIs are
+spawned without a shell, with validated arguments, from the consumer's
+pinned dependency, and with an allowlisted environment so unrelated job
+secrets are not inherited.
+
+**VPS pre-flight.** The VPS user `ralecabgames` already has access to
+`botanarede/sdk`. Implementation trials with kiro-cli through Hermes may run
+in a clone under that user's home or a scratch directory — never as the
+`gh-runner` user, inside the runner directories, or with runner
+credentials. Nothing else on the VPS changes: no firewall rules, no system
+services, no runner configuration.
+
+**Pull-request flow.** One story per pull request, branch
+`agent/ralecab/<story-id>-<slug>` from the latest `origin/main`, opened as
+a draft. Maintainers review (independent review plus CI green on the
+runner) and merge; the agent never merges, approves or re-runs workflows,
+never pushes to `main` and never creates tags. Deploy scope is only new
+files under `src/deploy`, `tests/deploy` and `docs/adr`, plus the single
+`./deploy` entry in `package.json` exports and the allow-list lines it
+needs in `scripts/verify-package.mjs`; existing `src/render`, `src/schema`,
+`src/theme`, `src/components`, `src/contracts` and `src/cli` files are not
+edited, and `.github/workflows` is never touched. No version bump, no
+CHANGELOG version line (Unreleased only), no lockfile change unless a story
+needs a dependency, and deploy adds no runtime dependency. Before a pull
+request is marked ready: `pnpm typecheck`, `lint`, `test`, `build` and
+`verify` pass, every negative check exists as a failing-case test, and the
+branch is rebased on `main` (naming any overlap in the description). The
+description states the story, files changed, tests run with results, and:
+"no platform details; synthetic data only".
