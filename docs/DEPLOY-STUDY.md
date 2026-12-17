@@ -2,23 +2,22 @@
 
 Data: 2026-12-16. Entregável: avaliação do ambiente de execução do agente +
 avaliação da abordagem de transformar deploy em funcionalidade da SDK, com
-implementação **lateral** (sem tocar no que já funciona), no padrão BMAD do
-projeto.
+implementação **lateral** (sem tocar no que já funciona).
 
-## 1. Ambiente de execução do agente (verificação somente leitura)
+Convenção: caminhos como `AGENTS.md`, `README.md` (quando citado como regra da
+SDK), `docs/deploy-static.md`, `scripts/*.mjs`, `src/...` e `tsdown.config.ts`
+são arquivos do repositório da SDK (`botanarede/sdk`), não deste repositório.
 
-Uma tarefa assíncrona real (criar o run, fazer polling, ler o resultado)
-completou sem timeout do proxy. O transporte está provado para tarefas
-reais.
+## 1. Requisitos do ambiente de execução do agente
 
-- A conta do agente vê só este repositório, não `botanarede/sdk` — correto
-  pelo princípio de acesso mínimo; acesso à SDK só quando uma delegação nela
-  for aprovada.
+- O ambiente precisa completar tarefas assíncronas reais (criar o run, fazer
+  polling, ler o resultado) sem timeout de proxy.
+- A conta do agente vê só o repositório da tarefa. Acesso à SDK só quando uma
+  delegação nela for aprovada (acesso mínimo).
 - O scaffold pede `corepack pnpm`; onde corepack não estiver habilitado,
   habilitar ou usar `pnpm` direto na versão pinada.
-- Hospedar estático no próprio servidor do agente atrás de um tunnel seria
-  viável, mas, pela avaliação abaixo, **não é o caminho**: o servidor do
-  agente é ambiente de execução, não produto de hosting.
+- O ambiente de execução do agente não é produto de hosting: os sites vão
+  para os alvos da seção 2.
 
 ### Requisitos de segurança antes de delegar
 
@@ -26,12 +25,12 @@ reais.
   (equivalente a root): qualquer código executado num run (inclusive
   `postinstall` de dependência) teria a máquina inteira. Usar usuário
   dedicado sem privilégios ou container por run, com egress por allowlist.
-- Serviços do servidor escutam só em `127.0.0.1` atrás do tunnel; nenhuma
-  porta pública além do necessário.
+- Serviços locais escutam só em `127.0.0.1`; nenhuma porta pública além do
+  necessário.
 
 ## 2. Avaliação da abordagem: deploy como funcionalidade da SDK
 
-**Veredito: sim, e é melhor que servidor próprio + Tunnel.** Deploy é exatamente a
+**Veredito: sim, e é melhor que hospedar em servidor próprio com tunnel.** Deploy é exatamente a
 capacidade que falta para a SDK ser produto: hoje o README diz "a CLI não
 faz deploy, suba `out/` com a ferramenta do seu host" e
 `docs/deploy-static.md` lista o que o host precisa fazer (clean URLs, 404,
@@ -63,11 +62,11 @@ significa, literalmente, ao lado:
    **uma vez** e publica o mesmo artefato nos três, com smoke pós-deploy.
    A home referencia as funcionalidades e linka os três deploys — prova viva.
 
-Se um dia o dono quiser deploy dentro da CLI principal, é decisão de mudar a
+Se um dia o mantenedor quiser deploy dentro da CLI principal, é decisão de mudar a
 regra de API com ADR — não é pré-requisito para nada aqui.
 
-> **Validation correction (2026-12-16, owner direction):** item 2 above is
-> superseded. The owner decided that the whole deploy capability (pure
+> **Validation correction (2026-12-16, maintainer direction):** item 2 above is
+> superseded. The maintainer decided that the whole deploy capability (pure
 > generators **and** the three host adapters) lives in `botanarede/sdk`,
 > under its own subpath `@botanarede/sdk/deploy`; there is no
 > `@botanarede/deploy` package. This is exactly the "change the API rule with
@@ -98,6 +97,9 @@ Consequências práticas:
   segurança do manifest não são aplicados; o plano de deploy avisa isso em
   vez de fingir. CSP via `<meta>` é fallback parcial.
 - **Preview só em Cloudflare/Netlify**; GitHub Pages é só produção.
+- **Papel e ordem são coisas separadas:** a coluna "Papel" descreve o uso
+  pretendido de cada alvo; a ordem de implementação dos adapters (GitHub
+  Pages primeiro) está em §4 e §6.6.
 - **Netlify pune CI que publica a cada merge** (créditos): produção nele pode
   ser em tag/release ou com gate manual, mantendo preview em PR.
 - **Smoke pós-deploy é parte do contrato:** `/` 200, `/version.json` com SHA
@@ -142,8 +144,8 @@ Consequências práticas:
 6. **Versionamento da casa:** patch bump + linha no CHANGELOG, sem breaking.
    Reversão é `git revert` do PR da story — nada mais depende dele.
    > **Validation correction:** story PRs carry no version bump. A bump is a
-   > separate release PR (as `chore(release): 0.1.2 (#11)` on SDK `main`),
-   > made only with the owner's explicit approval of the version and the file
+   > separate release PR in the SDK repository,
+   > made only with the maintainer's explicit approval of the version and the file
    > list. No `v*` tag is pushed (it triggers `.github/workflows/release.yml`).
 7. **Credenciais fora da SDK e fora do `site.json`:** nomes padronizados de
    secrets no CI do consumidor; GitHub Pages sem segredo (OIDC); token
@@ -156,16 +158,15 @@ Consequências práticas:
    > not from a branch with Write access, because branch protection and
    > rulesets are not available on these private repositories (§6.4).
 
-## 4. Plano por stories (BMAD: persona por task)
+## 4. Plano por stories (papéis por story)
 
 - **Story 0 — ADR e contrato** *(Architect + PM)*: ADR "deploy lateral atrás
   de contrato", tipos `DeployAdapter`/capacidades/plano/resultado, matriz de
-  capacidades dos três alvos. Gate: revisão do dono; nenhum código de rede.
+  capacidades dos três alvos. Gate: revisão do mantenedor; nenhum código de rede.
   > **Validation correction:** the ADR now amends the SDK API rule
   > (`README.md` "API rule", `AGENTS.md` "API rule (absolute)", the doc
   > comment of `src/contracts/render/host-adapter.ts`, the comments in
-  > `scripts/verify-package.mjs`) and adds the matching platform-side boundary rule
-  > (§6.2). Story 0 also carries the `verify-package.mjs` /
+  > `scripts/verify-package.mjs`). Story 0 also carries the `verify-package.mjs` /
   > `verify-boundaries.mjs` changes, so the gate exists before any adapter
   > code.
 - **Story 1 — Geradores puros** *(Dev + QA)*: `cms-release.json` →
@@ -195,37 +196,34 @@ Ordem pensada para provar cedo com risco mínimo: contrato e geradores não
 tocam runtime; GitHub Pages não precisa de segredo; Cloudflare vira produção;
 Netlify entra já sabendo o custo.
 
-## 5. O que este estudo não decide (precisa do dono)
+## 5. O que este estudo não decide (precisa do mantenedor)
 
 - Domínios/hostnames de cada alvo e qual é o canônico da Bota na Rede.
 - Contas Cloudflare/Netlify: já existem? Quem cria projeto/site e tokens.
 - Produção no Netlify a cada merge, em tag, ou com gate manual (créditos).
 - ~~Se `@botanarede/deploy` nasce em repo próprio ou como pacote irmão.~~
-  **Decided by the owner (2026-12-16):** neither; it lives in
+  **Decided by the maintainer (2026-12-16):** neither; it lives in
   `botanarede/sdk` as `@botanarede/sdk/deploy` (§6.1).
 - Endurecer o usuário de execução do agente (sem sudo/docker) antes da
   primeira delegação com escrita na SDK.
 
 ## 6. Validation and answers (Architect + PM, 2026-12-16)
 
-Scope: the owner's four questions of 2026-12-16, checked against the SDK at
-`main` `e9759ca` (release 0.1.2) and the managed platform's boundary
-rules. Inline corrections above are marked **Validation correction**.
-Open owner questions are collected in §6.5.
+Scope: the maintainer's four questions of 2026-12-16, checked against the SDK
+at `main` `e9759ca` (release 0.1.2). Inline corrections above are marked
+**Validation correction**. Open maintainer questions are collected in §6.5.
 
 **Verdict:** the plan holds with the deploy capability inside the SDK, on
 two conditions. (1) It needs an ADR that amends the SDK API rule, because
 the rule today names host adapters as never part of the package. (2) The
-isolation must be enforced by the gates in both repositories, not by review.
+isolation must be enforced by the SDK's own gates, not by review.
 For remote agents, use the vendored tarball with its SHA-256 committed in the
-consumer repository (the pattern the managed platform already uses), and
-SDK changes through fork PRs.
+consumer repository, and SDK changes through fork PRs.
 
 ### 6.1 Deploy implemented in the SDK (not a separate package, not in the platform)
 
 Premise: `@botanarede/sdk/deploy` is an SDK feature for self-hosting users.
-The managed platform never uses it: it keeps publishing through its own
-private release service and host adapter, outside the SDK.
+The managed platform never uses it.
 
 **The conflict to resolve first.** Today the SDK forbids this in four places:
 
@@ -239,11 +237,11 @@ private release service and host adapter, outside the SDK.
   host builds, host deploy) never ship; an earlier CLI `deploy` command was
   removed for the same reason.
 
-So Story 0 is an ADR (owner decision) that narrows, not removes, the rule:
+So Story 0 is an ADR (maintainer decision) that narrows, not removes, the rule:
 *self-host static deploy adapters that run with the user's own credentials,
 under `./deploy` only, never used by the platform, are allowed in the SDK.
 Everything else in the API rule stands* (handlers, auth, tenant resolution,
-rate limits, secrets, data, mail and the platform host adapters stay out).
+rate limits, secrets, data and mail stay out).
 
 **What changes in the study**
 
@@ -254,7 +252,7 @@ rate limits, secrets, data, mail and the platform host adapters stay out).
 | §2 "deploy in the main CLI needs an ADR" | Now required (Story 0). |
 | §3.1 "zero touch" | Corrected inline: the gate and manifest files change to add `deploy`. |
 | §3.2 `verify-deploy-boundary` "no network" | Corrected inline: spawn allowed only in `dist/deploy`; extend the existing verify scripts. |
-| §3.6 patch bump per story | Corrected inline: no bump in story PRs; release PR with owner approval. |
+| §3.6 patch bump per story | Corrected inline: no bump in story PRs; release PR with maintainer approval. |
 | §5 "own repo or sibling package" | Answered: neither. |
 
 **What stays:** the comparison table, "same artifact" and "capabilities
@@ -282,29 +280,26 @@ credentials outside `site.json`, the story order.
   with a dynamic import only when invoked, so the `cli` entry graph never
   reaches `deploy` statically (the bin is already excluded from the boundary
   scan, `EXCLUDED_PATHS` in `scripts/verify-boundaries.mjs`). Whether the
-  subcommand ships in the first release is an owner choice (§6.5).
+  subcommand ships in the first release is a maintainer choice (§6.5).
 
 **What cannot live in the SDK, and why**
 
 - Credentials and their storage: they belong to the user's environment or CI
-  secrets; the SDK must not read, hold or log them (owner rule: no SDK value is
-  a security control).
+  secrets; the SDK must not read, hold or log them (project rule: no SDK value
+  is a security control).
 - The consumer's `deploy.json` values (project names, domains, environments)
   and the consumer's workflow secrets: tenant data, kept out by neutrality
   (`scripts/verify-neutrality.mjs`, `TENANT_DENYLIST`).
 - Account/project creation and token issuing on Cloudflare/Netlify/GitHub:
-  owner-only actions.
-- The platform's release, data-release and preview path, its host adapter
-  and every guard detail: they stay in the managed platform.
+  actions for the account holder, not for the SDK.
 - The OIDC token exchange for GitHub Pages: it happens inside the consumer's
   Actions run, not in a package.
 
-### 6.2 Isolation from the platform, with no new security risk
+### 6.2 Isolation of `./deploy`, with no new security risk
 
-Security stays entirely in the backend of the managed platform
-(authentication, tenant resolution and authorization). `./deploy` acts only on the user's own
-static output with the user's own credentials; it is not a security control
-and must not claim to be one (`README.md` "Security").
+`./deploy` acts only on the user's own static output with the user's own
+credentials; it is not a security control and must not claim to be one
+(SDK `README.md` "Security").
 
 **SDK side (all in Story 0, before any adapter code)**
 
@@ -326,8 +321,8 @@ and must not claim to be one (`README.md` "Security").
    - `PACKAGE_FILES` and `PACK_ALLOW_LIST`: exact names only, e.g.
      `^dist\/deploy\/index\.(?:mjs|d\.ts)$` plus one pattern per adapter
      file; no `dist/deploy/**` wildcard.
-   - `checkPackedPaths`: keep the existing named rejections for server and
-     platform-host build paths.
+   - `checkPackedPaths`: keep the existing named rejections, such as
+     `dist/server` and the platform-host build paths.
    - `IMPLEMENTATION_SIGNATURES`: unchanged and still applied to
      `dist/deploy` (no platform host deploy command or host SDK, no other
      `@botanarede/*` package). The platform's host is never a self-host
@@ -356,22 +351,14 @@ and must not claim to be one (`README.md` "Security").
    Shortcut: redaction by pattern, upgrade if a host CLI prints a token
    format not covered.
 
-**Platform side (one owner-approved change in the managed platform)**
-
-- The platform's boundary gate already rejects any SDK specifier outside its
-  list of public SDK subpaths, so an import of `@botanarede/sdk/deploy` fails
-  today. Make it explicit: a named
-  rule "the self-host deploy subpath is never used by the platform" plus a
-  test, so nobody adds `deploy` to that set when syncing it with the SDK
-  `exports`.
-- With `--frontend-bundles`, also reject `dist/deploy` code in built bundles.
+**Platform side.** The managed platform never imports `./deploy` and enforces
+that in its own gate.
 
 **Dependency footprint.** `./deploy` adds no `dependencies`,
 `peerDependencies` or `optionalDependencies` (today only `csstype`, plus
 optional React/zod peers). `wrangler` and `netlify-cli` are not declared even
 as optional peers: the adapter checks the binary through the executor and
-returns a typed "tool missing" result. The platform's install and lockfile
-do not change, apart from the new tarball integrity line.
+returns a typed "tool missing" result.
 
 **Supply chain.** SDK: `pnpm install --frozen-lockfile` (already in CI),
 `--ignore-scripts` and `--provenance` on publish (already in
@@ -382,25 +369,25 @@ SHA-256 (§6.3).
 
 ### 6.3 Making the SDK tarball available to remote agents
 
-Facts: `botanarede/sdk` is private; npm publish is paused;
-`v*` tags must not be pushed (they trigger `release.yml`); the repository has
-no tags and no GitHub Releases; CI is blocked by billing
-([sdk#14](https://github.com/botanarede/sdk/issues/14)). This repository
-pins `file:./vendor/botanarede-sdk-0.1.2.tgz` but **ignores** it in Git
-(`.gitignore`: `vendor/*.tgz`), so a remote agent without SDK access cannot
-install today.
+Facts at the time of writing (2026-12-16; later state is recorded in §6.6):
+`botanarede/sdk` is private; npm publish is paused; `v*` tags must not be
+pushed (they trigger the SDK's `release.yml`); the SDK repository has no tags
+and no GitHub Releases; SDK CI was blocked by billing (SDK issue 14). This
+repository then pinned `file:./vendor/botanarede-sdk-0.1.2.tgz` but
+**ignored** it in Git (`.gitignore`: `vendor/*.tgz`), so a remote agent without
+SDK access could not install.
 
 | Option | Works now? | Needs SDK read access for the consumer? | Notes |
 |---|---|---|---|
 | GitHub Release asset of a release PR, no tag | No | — | A release is always attached to a tag. |
-| Non-`v` tag `sdk-snapshot-*` + workflow uploading the tarball | No (CI blocked, #14) | Yes (Contents: read on `botanarede/sdk`) | Release assets of a private repo need repo read, which also exposes the source. |
-| GitHub Packages npm registry, read token | Uncertain | Packages read token (classic PAT `read:packages`) | It is a publish while npm publish is paused; private package storage and transfer count against the account billing blocked by #14; npm provenance does not apply there. |
+| Non-`v` tag `sdk-snapshot-*` + workflow uploading the tarball | No (CI blocked) | Yes (Contents: read on `botanarede/sdk`) | Release assets of a private repo need repo read, which also exposes the source. |
+| GitHub Packages npm registry, read token | Uncertain | Packages read token (classic PAT `read:packages`) | It is a publish while npm publish is paused; private package storage and transfer count against the account billing that blocked CI; npm provenance does not apply there. |
 | Private npm dist-tag | No | npm token | A publish (paused); restricted packages need a paid npm org. |
-| **Vendored tarball + `.sha256` committed in the consumer** | **Yes** | **No** | The pattern the managed platform already uses. |
+| **Vendored tarball + `.sha256` committed in the consumer** | **Yes** | **No** | Integrity pinned by a committed hash; no registry or token. |
 
 **Recommendation: vendored tarball + SHA-256 committed in the consumer
 repository.** It needs no CI, no token for the consumer and no access to the
-SDK source, and it is the pattern the platform already runs.
+SDK source.
 
 Steps (a maintainer with SDK read access, on the merged commit):
 
@@ -428,7 +415,7 @@ pnpm install --frozen-lockfile
 
 Token scopes: none for the consumer or the remote agent. The maintainer
 needs only read on `botanarede/sdk` (fine-grained token: Contents read, or the
-existing `gh` login). If the owner later prefers the GitHub Packages route,
+existing `gh` login). If the maintainer later prefers the GitHub Packages route,
 it needs `write:packages` for one publisher and `read:packages` per consumer,
 and it counts as a publish (§6.5).
 
@@ -454,7 +441,7 @@ Least privilege:
   (`docs/AGENT-PROTOCOL.md`).
 - Needs the organization setting that allows forking private repositories,
   and, for CI on fork PRs, the Actions setting that runs workflows from fork
-  pull requests without secrets (owner settings, §6.5). `ci.yml` already runs
+  pull requests without secrets (organization settings, §6.5). `ci.yml` already runs
   with `permissions: contents: read` and no secrets; `release.yml` runs only
   on `v*` tags, so fork PRs never reach it.
 - No token, secret or `TENANT_DENYLIST` value is ever given to the agent.
@@ -473,9 +460,9 @@ PR checklist (proposed content for a future
 - [ ] Consumer canary (this repository) built against the PR tarball, smoke green.
 
 Merge rule: implementation, then an independent review, then CI green
-(`gh pr checks`); the agent never merges or approves. While #14 blocks CI,
-no PR is green, so none merges (as PR 13 today). No `v*` tags. No version
-bump without the owner's approval of the version and the file list.
+(`gh pr checks`); the agent never merges or approves. While SDK CI is
+blocked, no PR is green, so none merges. No `v*` tags. No version bump
+without the maintainer's approval of the version and the file list.
 
 After merge, the consumer pins and updates the tarball as in §6.3: pack from
 the merged commit, commit `.tgz` + `.sha256`, update `package.json`,
@@ -483,12 +470,11 @@ lockfile and README commit line in one `chore(deps)` PR; its CI or smoke
 runs `sha256sum -c` before install. A bump of the SDK in a consumer is always
 its own PR (§3.4).
 
-### 6.5 Open questions for the owner
+### 6.5 Open questions for the maintainer
 
 1. Approve the ADR that narrows the SDK API rule for `./deploy` (§6.1), and
-   where it lives (SDK repository or the platform's planning docs).
-2. Does `HostPublisher` / `HostConfigWriter` stay in the SDK or move to the
-   managed platform? `./deploy` does not depend on `HostPublisher` either way.
+   where it lives.
+2. Do `HostPublisher` / `HostConfigWriter` stay in the SDK? `./deploy` does not depend on `HostPublisher` either way.
 3. Ship `botanarede deploy` in the CLI in the first release, or only the
    library subpath first?
 4. Allow private forks in the organization and fork-PR workflows for
@@ -499,16 +485,15 @@ its own PR (§3.4).
    on SHA-256 + commit, or ask for a release PR (version bump) for each
    tarball a consumer pins (§6.3).
 7. Stop ignoring `vendor/*.tgz` in this repository (separate PR here).
-8. Restore CI ([sdk#14](https://github.com/botanarede/sdk/issues/14)) before
-   the first deploy story; until then no SDK PR can merge.
+8. Restore SDK CI before the first deploy story; until then no SDK PR can
+   merge.
 
-### 6.6 Owner decisions and execution rules (2026-12-16, adapter order 2026-12-17)
+### 6.6 Maintainer decisions and execution rules (2026-12-16, adapter order 2026-12-17)
 
-The owner approved the order and the answers to §6.5 proposed in review,
+The maintainer approved the order and the answers to §6.5 proposed in review,
 with the adjustments in this section. Question 8 is resolved:
-`botanarede/sdk` CI runs on a self-hosted runner (sdk PR 15 merged), sdk
-PR 13 is merged, and release 0.1.3 is merged (sdk PR 16, `main`
-`2057cf6`). No `v*` tag exists and npm publish stays paused.
+SDK CI runs on a self-hosted runner, and the SDK release 0.1.3 is merged
+(SDK `main` `2057cf6`). No `v*` tag exists and npm publish stays paused.
 
 Decisions:
 
@@ -530,7 +515,7 @@ Decisions:
 7. This repository stops ignoring `vendor/*.tgz` as part of the tarball
    pull request below.
 8. CI is restored on the self-hosted runner, as recorded above.
-9. **Adapter order (owner decision, 2026-12-17):** GitHub Pages is the first
+9. **Adapter order (maintainer decision, 2026-12-17):** GitHub Pages is the first
    deploy adapter, then Cloudflare Pages, then Netlify last. This replaces the
    earlier order (Cloudflare first). Why: GitHub Pages needs no SDK network
    code and no process spawn. The SDK only generates the workflow and the
@@ -572,15 +557,12 @@ spawned without a shell, with validated arguments, from the consumer's
 pinned dependency, and with an allowlisted environment so unrelated job
 secrets are not inherited.
 
-**Agent host pre-flight.** The contributing agent's account already has
-access to `botanarede/sdk`. Implementation trials by a contributing agent
-may run in a clone under that account's home or a scratch directory — never
-as the self-hosted runner's service user, inside the runner directories, or
-with runner credentials. Nothing else on that host changes: no firewall
-rules, no system services, no runner configuration.
+**Agent trials.** Implementation trials by a contributing agent run in its
+own clone or scratch directory, never with CI runner identity or
+credentials.
 
 **Pull-request flow.** One story per pull request, branch
-`agent/<agent>/<story-id>-<slug>` from the latest `origin/main`, opened as
+`agent/<issue>-<slug>` from the latest `origin/main`, opened as
 a draft. Maintainers review (independent review plus CI green on the
 runner) and merge; the agent never merges, approves or re-runs workflows,
 never pushes to `main` and never creates tags. Deploy scope is only new

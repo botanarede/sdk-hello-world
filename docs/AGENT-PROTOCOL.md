@@ -42,8 +42,20 @@ REVIEWED HEAD: <sha do commit revisado>
 CI: <estado dos checks nesse sha>
 MUST-FIX: <itens que bloqueiam o merge, ou none>
 MAY-FIX: <sugestões que não bloqueiam, ou none>
-TRIGGER: <o que pediu esta revisão>
+TRIGGER: <NONE | PLAN <path> | IMPLEMENT <path> | MERGED <sha>>
 ```
 
 O mantenedor só faz merge quando `REVIEWED HEAD` é o head atual do PR, o CI
 está verde e `MUST-FIX` está vazio.
+
+### TRIGGER
+
+`TRIGGER` é o sinal de início que o mantenedor dá ao agente contribuidor.
+Valores:
+
+| Valor | Significado |
+|---|---|
+| `NONE` | Nada novo pode começar. |
+| `PLAN <path>` | Escrever o artefato de planejamento em `<path>`. |
+| `IMPLEMENT <path>` | Implementar a story aprovada em `<path>`. Exige a story já mergeada com `Status: approved`. |
+| `MERGED <sha>` | O PR entrou em `<sha>`. O agente pode começar o próximo passo da lista combinada. |
