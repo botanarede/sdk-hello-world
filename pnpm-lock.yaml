@@ -1,0 +1,56 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@botanarede/sdk':
+        specifier: file:./vendor/botanarede-sdk-0.1.3-2057cf6.tgz
+        version: file:vendor/botanarede-sdk-0.1.3-2057cf6.tgz(zod@4.6.7)
+      zod:
+        specifier: ^4.0.0
+        version: 4.6.7
+
+packages:
+
+  '@botanarede/sdk@file:vendor/botanarede-sdk-0.1.3-2057cf6.tgz':
+    resolution: {integrity: sha512-aGBHQdZDvTdDDwcEarHjOIVmFDPXzzvJxhqiNKA4Pe+cXTCuyL2lxPVcHV7ib5qwbhRKrLgR0qPdbiL3aNPsxw==, tarball: file:vendor/botanarede-sdk-0.1.3-2057cf6.tgz}
+    version: 0.1.3
+    engines: {node: '>=22.12'}
+    hasBin: true
+    peerDependencies:
+      '@types/react': ^19.2.17
+      react: '>=19'
+      react-dom: '>=19'
+      react-markdown: '>=10'
+      zod: ^4.0.0
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
+      react-markdown:
+        optional: true
+
+  csstype@3.2.4:
+    resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
+
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
+
+snapshots:
+
+  '@botanarede/sdk@file:vendor/botanarede-sdk-0.1.3-2057cf6.tgz(zod@4.6.7)':
+    dependencies:
+      csstype: 3.2.4
+      zod: 4.6.7
+
+  csstype@3.2.4: {}
+
+  zod@4.6.7: {}
