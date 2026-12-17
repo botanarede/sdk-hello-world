@@ -493,7 +493,7 @@ its own PR (§3.4).
 The maintainer approved the order and the answers to §6.5 proposed in review,
 with the adjustments in this section. Question 8 is resolved:
 SDK CI runs on a self-hosted runner, and the SDK release 0.1.3 is merged
-(SDK `main` `2057cf6`). No `v*` tag exists and npm publish stays paused.
+(SDK `main` `147f15b`). No `v*` tag exists and npm publish stays paused.
 
 Decisions:
 
@@ -527,7 +527,7 @@ Decisions:
 Order of work: (1) this record; (2) the current tarball and its `.sha256` committed in this repository, with a smoke check of the hash, as a pull request; (3) Story 0 in `botanarede/sdk` — the ADR plus a contract-only `./deploy` entry — as a draft pull request. Then pure generators with golden tests, then one adapter at a time: GitHub Pages first, then Cloudflare Pages, Netlify last because of credits.
 
 **Tarball handling.** Source of truth is `botanarede/sdk` `main`; version
-0.1.3 is at commit `2057cf6`. A consumer without other access builds from a
+0.1.3 is at commit `147f15b`. A consumer without other access builds from a
 pinned commit (`pnpm install --frozen-lockfile`, `pnpm build`, `npm pack`),
 renames the file as in decision 6, writes the `.sha256` next to it in
 `sha256sum` output format, and commits both under `vendor/`, pinned with a

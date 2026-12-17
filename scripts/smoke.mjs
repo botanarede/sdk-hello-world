@@ -11,7 +11,7 @@ if (!html.includes('Hello, world')) { console.error('smoke: index.html sem conte
 
 // Verify vendor tarball SHA-256
 const vendorDir = fileURLToPath(new URL('../vendor/', import.meta.url));
-const tarball = 'botanarede-sdk-0.1.3-2057cf6.tgz';
+const tarball = 'botanarede-sdk-0.1.3-147f15b.tgz';
 const sha256File = tarball + '.sha256';
 const tarballPath = resolve(vendorDir, tarball);
 const sha256Path = resolve(vendorDir, sha256File);

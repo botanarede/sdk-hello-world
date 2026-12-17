@@ -20,7 +20,7 @@ Este repositório existe para:
 - O motor de render embute React/react-dom (render no servidor + hidratação no
   navegador). O projeto consumidor declara só `@botanarede/sdk` e `zod`.
 - A versão da SDK é **pinada exatamente** (hoje `0.1.3`, commit
-  `2057cf6`). Bump de SDK é PR separado e revisável, para o canário apontar
+  `147f15b`). Bump de SDK é PR separado e revisável, para o canário apontar
   regressões com precisão.
 
 ## Estado da distribuição (importante)
@@ -37,7 +37,7 @@ corepack pnpm smoke   # verifica artefatos mínimos + hash do tarball
 corepack pnpm dev     # serve localmente para customizar
 ```
 
-**Origem do tarball**: SDK commit `2057cf6551f2ee9097cc226bfef4e8f196755ef1` (versão 0.1.3), empacotado com `pnpm pack` no repositório `botanarede/sdk` e renomeado para `botanarede-sdk-0.1.3-2057cf6.tgz`. SHA-256 do tarball: `1b4fd421a593144317f06b045f5327fb028bfb7680feeee9a47dd98ae2c41317`.
+**Origem do tarball**: SDK commit `147f15bf767df6d15923e05e3df01e095b652eb8` (versão 0.1.3), empacotado no repositório `botanarede/sdk` com: `pnpm install --frozen-lockfile && pnpm build && pnpm pack`, e o `botanarede-sdk-0.1.3.tgz` resultante renomeado para `botanarede-sdk-0.1.3-147f15b.tgz`. SHA-256 do tarball: `58f7e10205446b0b3c636a7dd2100b743127566d6bd7e1b793c4963c6085fbac`.
 
 Requisitos: Node >= 22.12, pnpm 10.13.1 (via corepack).
 
