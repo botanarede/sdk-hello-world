@@ -1,14 +1,15 @@
 # Botanarede SDK — Hello World
 
 Consumidor vivo, playground e canário do **Botanarede SDK**
-(`botanarede/sdk`, produto principal, com clientes rodando no projeto legado).
+(`botanarede/sdk`, produto principal, com clientes já em produção).
 
 Este repositório existe para:
 
 1. **Customizar e testar** os recursos da SDK como um consumidor real faria —
    só `site.json` declarativo, sem atalhos internos.
-2. **Expor** o resultado de forma segura (site estático atrás de Cloudflare
-   Tunnel + Access, enquanto for playground).
+2. **Expor** o resultado de forma segura como site estático (GitHub Pages
+   primeiro, depois Cloudflare Pages e Netlify; ver
+   [docs/DEPLOY-STUDY.md](docs/DEPLOY-STUDY.md)).
 3. **Propor novos recursos** da SDK a partir de fricção real de uso, via issue
    e PR em `botanarede/sdk` — nunca mexendo na SDK a partir daqui.
 
@@ -43,10 +44,10 @@ Requisitos: Node >= 22.12, pnpm 10.13.1 (via corepack).
 ## Governança
 
 - `main` protegida: mudanças entram por PR com CI verde e revisão humana.
-- Agentes (Hermes, conta `ralecabgames`) trabalham em branches
-  `agent/<issue>-<slug>`, abrem PR e **nunca** fazem merge nem deploy.
+- Agentes contribuidores trabalham em branches `agent/<issue>-<slug>`, abrem
+  PR e **nunca** fazem merge nem deploy; o merge é do mantenedor.
 - Deploy é artefato imutável por SHA, publicado com aprovação; rollback é
-  voltar o symlink para a release anterior.
+  republicar a release anterior.
 - Nenhum segredo neste repo: tokens vivem no ambiente/CI, com escopo mínimo.
 
 Detalhes em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) e o protocolo de
