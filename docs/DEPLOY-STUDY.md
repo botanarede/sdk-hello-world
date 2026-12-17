@@ -524,14 +524,7 @@ Decisions:
    `dist/deploy` needs no `node:child_process` for this first adapter. The
    spawn gate of §6.2 is first exercised by the Cloudflare adapter.
 
-Order of work: (1) this record; (2) the current tarball and its `.sha256`
-committed in this repository, with a smoke check of the hash, as a pull
-request; (3) Story 0 in `botanarede/sdk` — the ADR plus a contract-only
-`./deploy` entry — as a draft pull request. Then pure generators with
-golden tests, then one adapter at a time: GitHub Pages first, then
-Cloudflare Pages, Netlify last because of credits. The platform-side
-boundary rule is needed only
-before that consumer takes a tarball that contains `deploy`.
+Order of work: (1) this record; (2) the current tarball and its `.sha256` committed in this repository, with a smoke check of the hash, as a pull request; (3) Story 0 in `botanarede/sdk` — the ADR plus a contract-only `./deploy` entry — as a draft pull request. Then pure generators with golden tests, then one adapter at a time: GitHub Pages first, then Cloudflare Pages, Netlify last because of credits.
 
 **Tarball handling.** Source of truth is `botanarede/sdk` `main`; version
 0.1.3 is at commit `2057cf6`. A consumer without other access builds from a
