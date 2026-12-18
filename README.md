@@ -37,7 +37,7 @@ corepack pnpm smoke   # verifica artefatos mínimos + hash do tarball
 corepack pnpm dev     # serve localmente para customizar
 ```
 
-**Origem do tarball**: SDK commit `147f15bf767df6d15923e05e3df01e095b652eb8` (versão 0.1.3), empacotado no repositório `botanarede/sdk` com `pnpm pack`, e o `botanarede-sdk-0.1.3.tgz` resultante renomeado para `botanarede-sdk-0.1.3-147f15b.tgz`. SHA-256 do tarball: `58f7e10205446b0b3c636a7dd2100b743127566d6bd7e1b793c4963c6085fbac`.
+**Origem do tarball**: SDK commit `147f15bf767df6d15923e05e3df01e095b652eb8` (versão 0.1.3), empacotado no repositório `botanarede/sdk` com `pnpm install --frozen-lockfile && pnpm build && pnpm pack`, e o `botanarede-sdk-0.1.3.tgz` resultante renomeado para `botanarede-sdk-0.1.3-147f15b.tgz`. SHA-256 do tarball: `58f7e10205446b0b3c636a7dd2100b743127566d6bd7e1b793c4963c6085fbac`.
 
 Requisitos: Node >= 22.12, pnpm 10.13.1 (via corepack).
 
