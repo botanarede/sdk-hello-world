@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "botanarede dev",
     "build": "botanarede build && node scripts/version.mjs",
+    "deploy-plan": "node scripts/deploy-plan.mjs",
     "smoke": "node scripts/smoke.mjs",
     "stop": "botanarede stop"
   },
