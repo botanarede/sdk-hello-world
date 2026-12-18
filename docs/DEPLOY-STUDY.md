@@ -395,7 +395,7 @@ Steps (a maintainer with SDK read access, on the merged commit):
 git -C <sdk-clone> fetch origin && git -C <sdk-clone> checkout --detach <merged-sha>
 pnpm install --frozen-lockfile
 pnpm typecheck && pnpm test && pnpm build && pnpm verify
-npm pack --pack-destination <consumer>/vendor
+pnpm pack --pack-destination <consumer>/vendor
 cd <consumer>/vendor && sha256sum botanarede-sdk-<version>.tgz > botanarede-sdk-<version>.tgz.sha256
 ```
 
@@ -452,7 +452,7 @@ PR checklist (proposed content for a future
 - [ ] Issue and story linked; scope matches; no file outside the story.
 - [ ] Canonical docs checked and updated first (`README.md`, `docs/`).
 - [ ] `pnpm typecheck && pnpm test && pnpm build && pnpm verify` output pasted.
-- [ ] `npm pack --dry-run` file list unchanged, or the change is named.
+- [ ] `pnpm pack --dry-run` file list unchanged, or the change is named.
 - [ ] No version change in `package.json`; no tag; no `CHANGELOG` release entry.
 - [ ] No credential, tenant identifier or platform endpoint
       (`TENANT_DENYLIST` set locally).
@@ -528,9 +528,15 @@ Order of work: (1) this record; (2) the current tarball and its `.sha256` commit
 
 **Tarball handling.** Source of truth is `botanarede/sdk` `main`; version
 0.1.3 is at commit `147f15b`. A consumer without other access packs from a
-pinned commit (`pnpm pack`),
-renames the file as in decision 6, writes the `.sha256` next to it in
-`sha256sum` output format, and commits both under `vendor/`, pinned with a
+pinned commit with the following exact steps to reproduce the vendored tarball:
+
+```bash
+pnpm install --frozen-lockfile && pnpm build && pnpm pack
+```
+
+The resulting file is renamed as in decision 6, the `.sha256` is written next
+to it in `sha256sum` output format, and both are committed under `vendor/`,
+pinned with a
 `file:` dependency and the pnpm lockfile integrity. The build is not
 byte-reproducible today: declaration member order varies between builds
 while runtime files are identical. The committed `.sha256` therefore pins
