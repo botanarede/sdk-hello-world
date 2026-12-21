@@ -107,7 +107,17 @@
           "accent2Contrast": "#FFFFFF"
         }
       }
-    }
+    },
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Botanarede",
+        "url": "https://example.com",
+        "description": "Open source SDK for declarative sites and a self-managed CMS platform.",
+        "logo": "https://example.com/logo.png"
+      }
+    ]
   },
   "tenant": {
     "tenantId": "botanarede-landing",
@@ -384,6 +394,70 @@
               "heading": "Capability radar",
               "limit": 3,
               "emptyMessage": "Radar articles arrive through a collection binding from the CMS. In this static build there is no host data source, so the section shows its empty state instead of invented articles."
+            }
+          },
+          {
+            "id": "event-data",
+            "type": "StructuredData",
+            "slot": "header",
+            "props": {
+              "type": "Event",
+              "schemaData": {
+                "@context": "https://schema.org",
+                "@type": "Event",
+                "name": "Botanarede SDK playground session",
+                "description": "A practical walkthrough of declarative sites with the open source SDK and the self-managed CMS.",
+                "startDate": "2027-01-15T14:00:00-03:00",
+                "endDate": "2027-01-15T15:00:00-03:00",
+                "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+                "location": {
+                  "@type": "VirtualLocation",
+                  "url": "https://example.com/playground"
+                },
+                "organizer": {
+                  "@type": "Organization",
+                  "name": "Botanarede",
+                  "url": "https://example.com"
+                }
+              }
+            }
+          },
+          {
+            "id": "faq",
+            "type": "FaqAccordion",
+            "slot": "main",
+            "props": {
+              "heading": "Questions, answered plainly",
+              "items": [
+                {
+                  "question": "What is open source, and what is the SaaS?",
+                  "answer": "The SDK is open source: you install it, declare your site in one document, and build static pages you own. The CMS is the self-managed platform we are building on top of it: editing, hosting and integrations handled for you, as a subscription. Same document format either way, so moving between them does not mean rebuilding your site."
+                },
+                {
+                  "question": "Can I self-host everything?",
+                  "answer": "Yes. With the SDK alone you build a static folder and serve it from any static host, for example GitHub Pages, Cloudflare Pages or Netlify. No server of ours sits in the path. The CMS is optional convenience, not a lock."
+                },
+                {
+                  "question": "What does declarative mean in practice?",
+                  "answer": "Your site is one JSON document: pages, sections, colors, navigation. This page is exactly that. Change a heading in the document, rebuild, and the page changes. There is no theme code to maintain and no database to migrate."
+                },
+                {
+                  "question": "Where can the built site be deployed?",
+                  "answer": "Anywhere that serves static files. The SDK also computes a deploy plan per target and reports gaps before you ship, for example which features a target does not support, so surprises show up in the plan, not in production."
+                },
+                {
+                  "question": "Which languages does it support?",
+                  "answer": "Today the document carries one locale, and this site is English. Internationalization inside the SDK is being mapped now: a lean, standard approach with per-locale documents is under evaluation. Until it ships, one document per language is the honest workaround."
+                },
+                {
+                  "question": "Do animations and behaviors work?",
+                  "answer": "Partly, and we say so plainly. The hero carousel crossfade on this page is real, built in, and respects reduced-motion settings. Declared behaviors are typed in the contract but do not run in static output yet; that gap is tracked openly and being evaluated. Nothing here is faked with custom scripts."
+                },
+                {
+                  "question": "What does the playground show?",
+                  "answer": "Every section on this page is a live example rendered from the same document you could write: carousel, content blocks, events, this FAQ. If a capability is not implemented yet, the page says so instead of simulating it."
+                }
+              ]
             }
           },
           {
