@@ -1,12 +1,12 @@
-# Arquitetura e categorias de tecnologia
+# Architecture and technology categories
 
-Desenho para um ambiente saudável e sustentável de evolução da SDK, com
-agente contribuidor delegado e exposição segura do playground.
-Pesquisa de práticas de mercado feita em 2026-12-16.
+Design for a healthy, sustainable environment for evolving the SDK, with a
+delegated contributing agent and safe exposure of the playground.
+Market-practice research done on 2026-12-16.
 
-## Categorias
+## Categories
 
-### 1. Orquestration of agent tasks (asynchronous transport)
+### 1. Orchestration of agent tasks (asynchronous transport)
 - The orchestrator accepts the task quickly and returns a run ID; the user
   polls the state every 20–30s with a total deadline. No connection
   stays open long enough for the ~120s timeout of a proxy in front
@@ -15,73 +15,78 @@ Pesquisa de práticas de mercado feita em 2026-12-16.
   expiration), never a generic "yes". Merge and production deploy are
   never automatic.
 - Idempotence per task (repo + issue + attempt) and 1 active run per
-  issue/branch, to prevent retry from duplicating PR.
+  issue/branch, to prevent retry from duplicating a PR.
 
-### 2. Sandbox e credenciais do agente
-- A fronteira é o ambiente, não o prompt: usuário/container dedicado por run,
-  worktree descartável, egress por allowlist (GitHub, registry, provedor de
-  LLM), sem credenciais ambientes herdadas.
-- A conta do agente é identidade de serviço: 2FA, sem admin, acesso só aos repos
-  da tarefa e pelo tempo da tarefa. Médio prazo: GitHub App próprio, com
-  permissões finas e tokens de instalação curtos.
-- Conteúdo de issue/repo é entrada não confiável (prompt injection): o pacote
-  da tarefa é montado pelo orquestrador, não pelo agente.
+### 2. Agent sandbox and credentials
+- The boundary is the environment, not the prompt: dedicated user/container
+  per run, disposable worktree, egress by allowlist (GitHub, registry, LLM
+  provider), no inherited ambient credentials.
+- The agent account is a service identity: 2FA, no admin, access only to
+  the task repos and only for the task duration. Medium term: a dedicated
+  GitHub App, with fine-grained permissions and short installation tokens.
+- Issue/repo content is untrusted input (prompt injection): the task packet
+  is assembled by the orchestrator, not by the agent.
 
-### 3. Colaboração GitHub
-- `main` com ruleset: PR obrigatório, aprovação de outra pessoa que não o
-  último pusher, CODEOWNERS, status checks obrigatórios, sem force-push.
-  Verificar entitlement do plano para repo privado antes de depender disso.
-- Agente como colaborador externo com Write só no repo da tarefa; branches
-  `agent/<issue>-<slug>`; nunca aprova o próprio PR nem faz merge.
-- PR para `botanarede/sdk` exige motivação, testes e nota de compatibilidade/semver.
+### 3. GitHub collaboration
+- `main` with a ruleset: PR required, approval from someone other than the
+  last pusher, CODEOWNERS, required status checks, no force-push.
+  Verify plan entitlement for a private repo before depending on this.
+- Agent as an external collaborator with Write only on the task repo;
+  branches `agent/<issue>-<slug>`; never approves its own PR, never merges.
+- A PR to `botanarede/sdk` requires motivation, tests and a
+  compatibility/semver note.
 
-### 4. Distribuição da SDK para o consumidor
-- Alvo: `@botanarede/sdk` publicado no GitHub Packages (privado) pela CI da
-  SDK em tag de release; consumidor com pin exato e lockfile commitado.
-- Hoje o pacote é `private: true`, não publicado e sem `prepare`: o fluxo é
-  build + `pnpm pack` de checkout irmão no commit pinado (ver README).
-  Dependência git por branch/tag móvel é proibida; por SHA, só como ponte.
-- Este repo é o canário/contrato vivo: smoke build, fixtures de `site.json` e
-  bump de SDK em PR separado. Breaking pré-1.0 exige changelog explícito e
-  depreciação anunciada antes de remover.
+### 4. SDK distribution to the consumer
+- Target: `@botanarede/sdk` published to GitHub Packages (private) by SDK
+  CI on a release tag; consumer with an exact pin and a committed lockfile.
+- Today the package is `private: true`, unpublished and without `prepare`:
+  the flow is build + `pnpm pack` from a sibling checkout at the pinned
+  commit (see README). A git dependency on a moving branch/tag is forbidden;
+  by SHA, only as a bridge.
+- This repo is the canary/living contract: smoke build, `site.json` fixtures
+  and SDK bumps in separate PRs. A pre-1.0 breaking change requires an
+  explicit changelog and announced deprecation before removal.
 
-### 5. CI/CD e supply chain
-- Actions pinadas por SHA completo, `permissions` mínimas por job, sem
-  secrets em CI de PR, deploy só de `main`/tag em environment com aprovação.
-- Build do site na CI, artefato imutável identificado por SHA; o host só
-  serve arquivos, não builda código de PR.
-- Dependabot, secret scanning com push protection e dependency review.
+### 5. CI/CD and supply chain
+- Actions pinned by full SHA, minimum `permissions` per job, no secrets in
+  PR CI, deploy only from `main`/tag in an environment with approval.
+- Site build in CI, immutable artifact identified by SHA; the host only
+  serves files, it does not build PR code.
+- Dependabot, secret scanning with push protection and dependency review.
 
-### 6. Hosting em servidor próprio via Cloudflare (alternativa)
-- O plano atual publica em hosts estáticos, GitHub Pages primeiro
-  (`docs/DEPLOY-STUDY.md` §6.6). Esta seção vale só se um servidor próprio
-  voltar a ser opção.
-- Cloudflare Tunnel outbound-only (`cloudflared` disca para fora, nenhuma
-  porta inbound aberta), origem escutando só em `127.0.0.1`.
-- Cloudflare Access na frente enquanto for playground privado; tunnel sem
-  Access é site público para quem souber a URL. Tornar público é decisão
-  explícita e separada.
-- Só arquivos estáticos, usuário read-only separado do agente e do tunnel,
-  headers de segurança (CSP, `nosniff`, `Referrer-Policy`,
-  `frame-ancestors`), cache longo só em assets com hash e `no-cache` no HTML.
-- Releases imutáveis `releases/<sha>` + symlink atômico: rollback em segundos.
-  Preview por PR em subdomínio atrás de Access, artefato vindo da CI.
+### 6. Hosting on a dedicated server via Cloudflare (alternative)
+- The current plan publishes to static hosts, GitHub Pages first
+  (`docs/DEPLOY-STUDY.md` §6.6). This section applies only if a dedicated
+  server becomes an option again.
+- Outbound-only Cloudflare Tunnel (`cloudflared` dials out, no inbound port
+  open), origin listening only on `127.0.0.1`.
+- Cloudflare Access in front while it is a private playground; a tunnel
+  without Access is a public site for anyone who knows the URL. Going
+  public is an explicit, separate decision.
+- Static files only, a read-only user separate from the agent and the
+  tunnel, security headers (CSP, `nosniff`, `Referrer-Policy`,
+  `frame-ancestors`), long cache only on hashed assets and `no-cache` on
+  HTML.
+- Immutable releases `releases/<sha>` + atomic symlink: rollback in seconds.
+  PR previews on a subdomain behind Access, artifact coming from CI.
 
-### 7. Operação sustentável
-- Infra como código versionada (units systemd/compose, config do tunnel sem
-  token, scripts de deploy/rollback), hardening systemd, logs com `run_id` e
-  SHA, healthcheck, backup com restauração testada e runbook curto.
-- `out/version.json` expõe SDK + commit servidos, para diagnóstico rápido.
+### 7. Sustainable operation
+- Versioned infrastructure as code (systemd units/compose, tunnel config
+  without tokens, deploy/rollback scripts), systemd hardening, logs with
+  `run_id` and SHA, healthcheck, tested backup/restore and a short runbook.
+- `out/version.json` exposes the served SDK + commit, for quick diagnosis.
 
-## Fases
+## Phases
 
-0. Verificações: plano GitHub, domínio, inventário do ambiente do agente.
-1. Repo consumidor + CI de build/smoke com SDK pinada. Gate: build verde do zero.
-2. Hosting: estático read-only + Tunnel + Access + rollback testado.
-   Gate: anônimo negado, inbound fechado, `version.json` correto.
-3. Delegação piloto: Write temporário à conta do agente só aqui, 1 issue
-   pequena via orquestrador assíncrono, PR revisado. Gate: diff limpo, testes verdes.
-4. SDK: repetir em `botanarede/sdk` com checks reforçados; canário verde com
-   a versão candidata antes do merge.
-5. Sustentação: rotação de tokens, revisão mensal de acessos, migração para
-   GitHub App e publicação com provenance quando a SDK sair do privado.
+0. Checks: GitHub plan, domain, inventory of the agent environment.
+1. Consumer repo + build/smoke CI with a pinned SDK. Gate: green build from
+   scratch.
+2. Hosting: read-only static + Tunnel + Access + tested rollback.
+   Gate: anonymous denied, inbound closed, correct `version.json`.
+3. Pilot delegation: temporary Write for the agent account here only, 1 small
+   issue via the asynchronous orchestrator, reviewed PR. Gate: clean diff,
+   green tests.
+4. SDK: repeat in `botanarede/sdk` with reinforced checks; green canary with
+   the candidate version before merge.
+5. Sustaining: token rotation, monthly access review, migration to a GitHub
+   App and publication with provenance when the SDK leaves private status.
