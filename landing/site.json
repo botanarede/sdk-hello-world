@@ -461,6 +461,137 @@
             }
           },
           {
+            "id": "albums",
+            "type": "AlbumGrid",
+            "slot": "main",
+            "props": {
+              "heading": "Example collections, declared as data",
+              "items": [
+                {
+                  "id": "album-1",
+                  "name": "SDK examples",
+                  "date": "2026-12-01",
+                  "cover": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23178AC0%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3ESDK%20examples%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22%23BDDCEF%22/%3E%3C/svg%3E",
+                  "link": "https://example.com/sdk-examples",
+                  "order": 1
+                },
+                {
+                  "id": "album-2",
+                  "name": "CMS workspace tour",
+                  "date": "2026-11-15",
+                  "cover": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23EE7145%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3ECMS%20workspace%20tour%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22%23BDDCEF%22/%3E%3C/svg%3E",
+                  "link": "https://example.com/cms-tour",
+                  "order": 2
+                },
+                {
+                  "id": "album-3",
+                  "name": "Theme playground",
+                  "date": "2026-11-01",
+                  "cover": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%230E5F86%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3ETheme%20playground%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22%23BDDCEF%22/%3E%3C/svg%3E",
+                  "link": "https://example.com/theme-playground",
+                  "order": 3
+                },
+                {
+                  "id": "album-4",
+                  "name": "Deploy walkthrough",
+                  "date": "2026-10-15",
+                  "cover": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23178AC0%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3EDeploy%20walkthrough%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22%23BDDCEF%22/%3E%3C/svg%3E",
+                  "link": "https://example.com/deploy-walkthrough",
+                  "order": 4
+                }
+              ],
+              "emptyMessage": "No collections yet.",
+              "viewLabel": "View collection",
+              "previewLabel": "Preview"
+            }
+          },
+          {
+            "id": "members",
+            "type": "MembersGrid",
+            "slot": "main",
+            "props": {
+              "heading": "The roles behind the products",
+              "members": [
+                {
+                  "name": "SDK maintainer",
+                  "instrument": "Contracts and rendering",
+                  "photo": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23178AC0%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22600%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22600%22%3ESDK%20maintainer%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22600%22/%3E%3C/svg%3E"
+                },
+                {
+                  "name": "CMS product lead",
+                  "instrument": "Self-managed platform",
+                  "photo": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23EE7145%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22600%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22600%22%3ECMS%20product%20lead%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22600%22/%3E%3C/svg%3E"
+                },
+                {
+                  "name": "Design systems",
+                  "instrument": "Themes and surfaces",
+                  "photo": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%230E5F86%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22600%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22600%22%3EDesign%20systems%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22600%22/%3E%3C/svg%3E"
+                },
+                {
+                  "name": "Documentation",
+                  "instrument": "Examples and playground",
+                  "photo": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23178AC0%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22600%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22600%22%3EDocumentation%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22600%22/%3E%3C/svg%3E"
+                }
+              ]
+            }
+          },
+          {
+            "id": "photos",
+            "type": "PhotoGallery",
+            "slot": "main",
+            "props": {
+              "sections": [
+                {
+                  "title": "Playground screens",
+                  "images": [
+                    {
+                      "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23178AC0%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3EPlayground%201%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22%23BDDCEF%22/%3E%3C/svg%3E",
+                      "alt": "Synthetic Playground 1 screen in Botanarede colors",
+                      "thumb": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23178AC0%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22300%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22400%22%3EPlayground%201%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22300%22/%3E%3C/svg%3E"
+                    },
+                    {
+                      "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23EE7145%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3EPlayground%202%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22%23BDDCEF%22/%3E%3C/svg%3E",
+                      "alt": "Synthetic Playground 2 screen in Botanarede colors",
+                      "thumb": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23EE7145%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22300%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22400%22%3EPlayground%202%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22300%22/%3E%3C/svg%3E"
+                    },
+                    {
+                      "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%230E5F86%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3EPlayground%203%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22%23BDDCEF%22/%3E%3C/svg%3E",
+                      "alt": "Synthetic Playground 3 screen in Botanarede colors",
+                      "thumb": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%230E5F86%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22300%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22400%22%3EPlayground%203%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22300%22/%3E%3C/svg%3E"
+                    },
+                    {
+                      "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23178AC0%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3EPlayground%204%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22%23BDDCEF%22/%3E%3C/svg%3E",
+                      "alt": "Synthetic Playground 4 screen in Botanarede colors",
+                      "thumb": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23178AC0%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22300%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22400%22%3EPlayground%204%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22300%22/%3E%3C/svg%3E"
+                    },
+                    {
+                      "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23EE7145%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3EPlayground%205%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22%23BDDCEF%22/%3E%3C/svg%3E",
+                      "alt": "Synthetic Playground 5 screen in Botanarede colors",
+                      "thumb": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23EE7145%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22300%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22400%22%3EPlayground%205%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22300%22/%3E%3C/svg%3E"
+                    },
+                    {
+                      "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%230E5F86%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3EPlayground%206%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22%23BDDCEF%22/%3E%3C/svg%3E",
+                      "alt": "Synthetic Playground 6 screen in Botanarede colors",
+                      "thumb": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%230E5F86%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22300%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22400%22%3EPlayground%206%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22300%22/%3E%3C/svg%3E"
+                    },
+                    {
+                      "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23178AC0%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3EPlayground%207%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22%23BDDCEF%22/%3E%3C/svg%3E",
+                      "alt": "Synthetic Playground 7 screen in Botanarede colors",
+                      "thumb": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23178AC0%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22300%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22400%22%3EPlayground%207%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22300%22/%3E%3C/svg%3E"
+                    },
+                    {
+                      "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23EE7145%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3EPlayground%208%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22%23BDDCEF%22/%3E%3C/svg%3E",
+                      "alt": "Synthetic Playground 8 screen in Botanarede colors",
+                      "thumb": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22%23EE7145%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22300%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%3E%3Cpath%20d%3D%22M90%20490%20a130%20130%200%200%201%20250-70%20a160%20160%200%200%201%20280%2030%20a110%20110%200%200%201%2090%20150%20l-620%200%22/%3E%3C/g%3E%3Ctext%20x%3D%2256%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%20fill%3D%22400%22%3EPlayground%208%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%22360%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22300%22/%3E%3C/svg%3E"
+                    }
+                  ]
+                }
+              ],
+              "initialVisibleCount": 4,
+              "columns": 4
+            }
+          },
+          {
             "id": "footer",
             "type": "SiteFooter",
             "slot": "footer",
