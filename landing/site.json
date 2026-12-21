@@ -55,6 +55,58 @@
       "accent2": "#EE7145",
       "accent2Hover": "#D95A30",
       "accent2Contrast": "#FFFFFF"
+    },
+    "theme": {
+      "surfaces": {
+        "primary": {
+          "bg": "#178AC0",
+          "surface": "#11709E",
+          "border": "#BDDCEF",
+          "text": "#FFFFFF",
+          "textMuted": "#D9EEF8",
+          "accent": "#EE7145",
+          "accentHover": "#D95A30",
+          "accentContrast": "#FFFFFF",
+          "accent2": "#BDDCEF",
+          "accent2Contrast": "#14303F"
+        },
+        "secondary": {
+          "bg": "#EE7145",
+          "surface": "#D95A30",
+          "border": "#F6C3AC",
+          "text": "#FFFFFF",
+          "textMuted": "#FDE9DF",
+          "accent": "#178AC0",
+          "accentHover": "#11709E",
+          "accentContrast": "#FFFFFF",
+          "accent2": "#14303F",
+          "accent2Contrast": "#FFFFFF"
+        },
+        "dark": {
+          "bg": "#14303F",
+          "surface": "#1D4256",
+          "border": "#2E5A72",
+          "text": "#F2F8FC",
+          "textMuted": "#BDDCEF",
+          "accent": "#EE7145",
+          "accentHover": "#D95A30",
+          "accentContrast": "#FFFFFF",
+          "accent2": "#178AC0",
+          "accent2Contrast": "#FFFFFF"
+        },
+        "light": {
+          "bg": "#BDDCEF",
+          "surface": "#EAF4FB",
+          "border": "#178AC0",
+          "text": "#14303F",
+          "textMuted": "#33586B",
+          "accent": "#178AC0",
+          "accentHover": "#11709E",
+          "accentContrast": "#FFFFFF",
+          "accent2": "#EE7145",
+          "accent2Contrast": "#FFFFFF"
+        }
+      }
     }
   },
   "tenant": {
@@ -144,6 +196,135 @@
                 "self-managed CMS",
                 "playground"
               ]
+            }
+          },
+          {
+            "id": "sdk-example",
+            "type": "TextMedia",
+            "slot": "main",
+            "surface": "light",
+            "props": {
+              "heading": "The SDK, by example: declare a section, get a page",
+              "paragraphs": [
+                "This block is not hand-written HTML. In landing/site.json it is one declared section: {\"type\": \"TextMedia\", \"surface\": \"light\", \"props\": {\"heading\": \"...\", \"imagePosition\": \"left\", \"tags\": [\"open source\"]}}. The SDK validates that document and renders static HTML.",
+                "Try it: change imagePosition from left to right, rebuild, and the image moves. Change surface from light to dark and the whole block re-themes from site.theme.surfaces. No component code changes hands.",
+                "The SDK is open source and renders anywhere static files are served. What you declare is what ships, so a page like this one can be reviewed as data, in a diff."
+              ],
+              "image": {
+                "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221000%22%20height%3D%22750%22%20viewBox%3D%220%200%201000%20750%22%3E%3Crect%20width%3D%221000%22%20height%3D%22750%22%20fill%3D%22%2311709E%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2226%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.8%22%3E%3Cpath%20d%3D%22M120%20620%20a170%20170%200%200%201%20330-95%20a200%20200%200%200%201%20370%2040%20a140%20140%200%200%201%20110%20185%20l-810%200%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2270%22%20y%3D%22140%22%20font-family%3D%22sans-serif%22%20font-size%3D%2264%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3EDeclared%2C%20then%20rendered%3C%2Ftext%3E%3Crect%20x%3D%2270%22%20y%3D%22210%22%20width%3D%22640%22%20height%3D%2226%22%20rx%3D%2213%22%20fill%3D%22%23BDDCEF%22%20opacity%3D%220.95%22%2F%3E%3Crect%20x%3D%2270%22%20y%3D%22274%22%20width%3D%22520%22%20height%3D%2226%22%20rx%3D%2213%22%20fill%3D%22%23BDDCEF%22%20opacity%3D%220.82%22%2F%3E%3Crect%20x%3D%2270%22%20y%3D%22338%22%20width%3D%22700%22%20height%3D%2226%22%20rx%3D%2213%22%20fill%3D%22%23BDDCEF%22%20opacity%3D%220.69%22%2F%3E%3Crect%20x%3D%2270%22%20y%3D%22402%22%20width%3D%22430%22%20height%3D%2226%22%20rx%3D%2213%22%20fill%3D%22%23BDDCEF%22%20opacity%3D%220.56%22%2F%3E%3C%2Fsvg%3E",
+                "alt": "Illustration of a declared section document becoming a rendered page"
+              },
+              "imagePosition": "left",
+              "tags": [
+                "open source SDK",
+                "declarative document",
+                "static output"
+              ],
+              "links": [
+                {
+                  "label": "See the showcase",
+                  "href": "/#showcase"
+                },
+                {
+                  "label": "Back to top",
+                  "href": "/"
+                }
+              ]
+            }
+          },
+          {
+            "id": "cms-example",
+            "type": "TextMedia",
+            "slot": "main",
+            "surface": "dark",
+            "props": {
+              "heading": "The CMS, by example: same document, an editing surface",
+              "paragraphs": [
+                "The Botanarede CMS is the self-managed platform built on the same document model. Instead of editing JSON by hand, a team edits headings, images and sections in a panel, previews the result, and publishes the same static output the SDK renders.",
+                "Practical difference: with the SDK alone, a change is a commit. With the CMS, a change is an edit, a preview and a publish, while the rendering stays exactly as predictable as this page.",
+                "Self-managed means the platform runs under your control and your data stays in the document model you already own. The SDK remains the open rendering core underneath."
+              ],
+              "image": {
+                "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221000%22%20height%3D%22750%22%20viewBox%3D%220%200%201000%20750%22%3E%3Crect%20width%3D%221000%22%20height%3D%22750%22%20fill%3D%22%23EE7145%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2226%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.8%22%3E%3Cpath%20d%3D%22M120%20620%20a170%20170%200%200%201%20330-95%20a200%20200%200%200%201%20370%2040%20a140%20140%200%200%201%20110%20185%20l-810%200%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2270%22%20y%3D%22140%22%20font-family%3D%22sans-serif%22%20font-size%3D%2264%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3EEdit%2C%20preview%2C%20publish%3C%2Ftext%3E%3Crect%20x%3D%2270%22%20y%3D%22210%22%20width%3D%22560%22%20height%3D%2226%22%20rx%3D%2213%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.95%22%2F%3E%3Crect%20x%3D%2270%22%20y%3D%22274%22%20width%3D%22690%22%20height%3D%2226%22%20rx%3D%2213%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.82%22%2F%3E%3Crect%20x%3D%2270%22%20y%3D%22338%22%20width%3D%22470%22%20height%3D%2226%22%20rx%3D%2213%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.69%22%2F%3E%3Crect%20x%3D%2270%22%20y%3D%22402%22%20width%3D%22620%22%20height%3D%2226%22%20rx%3D%2213%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.56%22%2F%3E%3C%2Fsvg%3E",
+                "alt": "Illustration of an editing panel with preview and publish steps"
+              },
+              "imagePosition": "right",
+              "tags": [
+                "self-managed CMS",
+                "same document model",
+                "preview and publish"
+              ],
+              "links": [
+                {
+                  "label": "Compare both products",
+                  "href": "/#about"
+                },
+                {
+                  "label": "Email us",
+                  "href": "mailto:hello@example.com"
+                }
+              ]
+            }
+          },
+          {
+            "id": "cta-primary",
+            "type": "CtaBanner",
+            "slot": "main",
+            "surface": "primary",
+            "props": {
+              "title": "Start with the open source SDK",
+              "lines": [
+                "Declare one section, build, and serve the static folder anywhere.",
+                "This banner sits on the primary surface, themed from the document."
+              ],
+              "ctaLabel": "See the examples",
+              "ctaHref": "/#showcase"
+            }
+          },
+          {
+            "id": "cta-secondary",
+            "type": "CtaBanner",
+            "slot": "main",
+            "surface": "secondary",
+            "props": {
+              "title": "Prefer an editing surface? That is the CMS",
+              "lines": [
+                "Same document model, with panels, preview and publish built in.",
+                "This banner sits on the secondary surface."
+              ],
+              "ctaLabel": "Email us",
+              "ctaHref": "mailto:hello@example.com"
+            }
+          },
+          {
+            "id": "cta-dark",
+            "type": "CtaBanner",
+            "slot": "main",
+            "surface": "dark",
+            "props": {
+              "title": "Surfaces are declared, not coded",
+              "lines": [
+                "primary, secondary, dark and light are named in site.theme.surfaces.",
+                "A section only picks a name; contrast stays consistent everywhere.",
+                "This banner sits on the dark surface."
+              ],
+              "ctaLabel": "Back to top",
+              "ctaHref": "/"
+            }
+          },
+          {
+            "id": "cta-light",
+            "type": "CtaBanner",
+            "slot": "main",
+            "surface": "light",
+            "props": {
+              "title": "Try the playground, one section at a time",
+              "lines": [
+                "Every block on this page is a practical example you can inspect in the document and rebuild.",
+                "This banner sits on the light surface."
+              ],
+              "ctaLabel": "See the showcase",
+              "ctaHref": "/#showcase"
             }
           },
           {
