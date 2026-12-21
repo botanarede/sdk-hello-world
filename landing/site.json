@@ -935,6 +935,103 @@
             }
           },
           {
+            "id": "contact-form",
+            "type": "ContactSection",
+            "slot": "main",
+            "surface": "light",
+            "props": {
+              "heading": "A contact form, declared in the document",
+              "email": "hello@example.com",
+              "location": "Honest state: this static build has no host endpoint, so submitting sends nothing and no data leaves your browser. In the CMS, the same declaration is wired to a real inbox.",
+              "fields": [
+                {
+                  "name": "name",
+                  "label": "Your name",
+                  "type": "text",
+                  "required": true,
+                  "placeholder": "Ada Example"
+                },
+                {
+                  "name": "email",
+                  "label": "Email",
+                  "type": "email",
+                  "required": true,
+                  "placeholder": "ada@example.com"
+                },
+                {
+                  "name": "phone",
+                  "label": "Phone (optional)",
+                  "type": "tel",
+                  "placeholder": "+55 71 90000-0000"
+                },
+                {
+                  "name": "message",
+                  "label": "What are you building?",
+                  "type": "textarea",
+                  "required": true,
+                  "placeholder": "A declarative site for..."
+                }
+              ],
+              "submitLabel": "Send",
+              "submittingLabel": "Sending..."
+            }
+          },
+          {
+            "id": "contact-form-connected",
+            "type": "ContactSectionConnected",
+            "slot": "main",
+            "props": {
+              "heading": "The connected variant answers with a toast",
+              "email": "hello@example.com",
+              "location": "Same fields, connected component: submit dispatches a toast behavior. In this static preview the toast is the whole result; no submission leaves the browser.",
+              "fields": [
+                {
+                  "name": "name",
+                  "label": "Your name",
+                  "type": "text",
+                  "required": true,
+                  "placeholder": "Ada Example"
+                },
+                {
+                  "name": "email",
+                  "label": "Email",
+                  "type": "email",
+                  "required": true,
+                  "placeholder": "ada@example.com"
+                },
+                {
+                  "name": "phone",
+                  "label": "Phone (optional)",
+                  "type": "tel",
+                  "placeholder": "+55 71 90000-0000"
+                },
+                {
+                  "name": "message",
+                  "label": "What are you building?",
+                  "type": "textarea",
+                  "required": true,
+                  "placeholder": "A declarative site for..."
+                }
+              ],
+              "submitLabel": "Send and see the toast",
+              "submittingLabel": "Sending..."
+            }
+          },
+          {
+            "id": "declared-form",
+            "type": "DeclaredForm",
+            "slot": "main",
+            "surface": "light",
+            "props": {
+              "name": "playground-contact",
+              "heading": "Declared forms come from the CMS API",
+              "submitLabel": "Send",
+              "successMessage": "Received. We reply from hello@example.com.",
+              "failureMessage": "The form could not be sent. Email hello@example.com instead.",
+              "locale": "en"
+            }
+          },
+          {
             "id": "footer",
             "type": "SiteFooter",
             "slot": "footer",
