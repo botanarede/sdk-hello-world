@@ -1061,6 +1061,7 @@
               "submitLabel": "Send",
               "successMessage": "Received. We reply from hello@example.com.",
               "failureMessage": "The form could not be sent. Email hello@example.com instead.",
+            "loadingMessage": "This form loads its definition from the CMS API, which this static preview does not have, so there is nothing to fill in here.",
               "locale": "en"
             }
           },
