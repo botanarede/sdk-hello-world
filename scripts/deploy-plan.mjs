@@ -13,7 +13,7 @@
 
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { ReleaseManifestSchema } from '@botanarede/sdk/contracts';
@@ -25,6 +25,12 @@ const outLabel = outDirArg ?? 'out';
 const outDir = outDirArg
   ? resolve(repoRoot, outDirArg)
   : fileURLToPath(new URL('../out', import.meta.url));
+
+// Path guard: refuse if the resolved output directory escapes the repo's out/
+const expectedOutDir = resolve(repoRoot, 'out');
+if (!outDir.startsWith(expectedOutDir + sep) && outDir !== expectedOutDir) {
+  fail(`error: output directory "${outDirArg}" resolves outside the expected output directory (${expectedOutDir}). Aborting for safety.`);
+}
 
 function fail(message) {
   console.error(`deploy-plan: ${message}`);
