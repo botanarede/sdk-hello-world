@@ -1,69 +1,69 @@
-# Estudo: deploy da SDK em GitHub Pages, Cloudflare Pages e Netlify
+# Study: deploying the SDK to GitHub Pages, Cloudflare Pages and Netlify
 
-Data: 2026-12-16. Entregável: avaliação do ambiente de execução do agente +
-avaliação da abordagem de transformar deploy em funcionalidade da SDK, com
-implementação **lateral** (sem tocar no que já funciona).
+Date: 2026-12-16. Deliverable: assessment of the agent execution environment +
+assessment of the approach of turning deploy into an SDK feature, with a
+**side-by-side** implementation (without touching what already works).
 
-Convenção: caminhos como `AGENTS.md`, `README.md` (quando citado como regra da
-SDK), `docs/deploy-static.md`, `scripts/*.mjs`, `src/...` e `tsdown.config.ts`
-são arquivos do repositório da SDK (`botanarede/sdk`), não deste repositório.
+Convention: paths such as `AGENTS.md`, `README.md` (when cited as an SDK rule),
+`docs/deploy-static.md`, `scripts/*.mjs`, `src/...` and `tsdown.config.ts`
+are files in the SDK repository (`botanarede/sdk`), not in this repository.
 
-## 1. Requisitos do ambiente de execução do agente
+## 1. Agent execution environment requirements
 
-- O ambiente precisa completar tarefas assíncronas reais (criar o run, fazer
-  polling, ler o resultado) sem timeout de proxy.
-- A conta do agente vê só o repositório da tarefa. Acesso à SDK só quando uma
-  delegação nela for aprovada (acesso mínimo).
-- O scaffold pede `corepack pnpm`; onde corepack não estiver habilitado,
-  habilitar ou usar `pnpm` direto na versão pinada.
-- O ambiente de execução do agente não é produto de hosting: os sites vão
-  para os alvos da seção 2.
+- The environment must complete real asynchronous tasks (create the run,
+  poll, read the result) without a proxy timeout.
+- The agent account sees only the task repository. Access to the SDK only
+  when a delegation in it is approved (least access).
+- The scaffold asks for `corepack pnpm`; where corepack is not enabled,
+  enable it or use `pnpm` directly at the pinned version.
+- The agent execution environment is not a hosting product: sites go to
+  the targets in section 2.
 
-### Requisitos de segurança antes de delegar
+### Security requirements before delegating
 
-- O usuário que executa os runs não pode ter sudo nem grupo `docker`
-  (equivalente a root): qualquer código executado num run (inclusive
-  `postinstall` de dependência) teria a máquina inteira. Usar usuário
-  dedicado sem privilégios ou container por run, com egress por allowlist.
-- Serviços locais escutam só em `127.0.0.1`; nenhuma porta pública além do
-  necessário.
+- The user that runs the runs must not have sudo or the `docker` group
+  (equivalent to root): any code executed in a run (including a
+  dependency's `postinstall`) would own the whole machine. Use a dedicated
+  unprivileged user or a container per run, with egress by allowlist.
+- Local services listen only on `127.0.0.1`; no public port beyond what is
+  necessary.
 
-## 2. Avaliação da abordagem: deploy como funcionalidade da SDK
+## 2. Assessment of the approach: deploy as an SDK feature
 
-**Veredito: sim, e é melhor que hospedar em servidor próprio com tunnel.** Deploy é exatamente a
-capacidade que falta para a SDK ser produto: hoje o README diz "a CLI não
-faz deploy, suba `out/` com a ferramenta do seu host" e
-`docs/deploy-static.md` lista o que o host precisa fazer (clean URLs, 404,
-headers do manifest, redirects) — ou seja, o contrato já existe em
-`out/cms-release.json`, falta quem o execute por plataforma. Provar nos três
-alvos com o site real da Bota na Rede transforma o hello-world em vitrine e
-canário ao mesmo tempo.
+**Verdict: yes, and it is better than hosting on your own server with a tunnel.** Deploy is exactly the
+capability the SDK is missing to be a product: today the README says "the CLI does not
+deploy, upload `out/` with your host's tool" and
+`docs/deploy-static.md` lists what the host must do (clean URLs, 404,
+manifest headers, redirects) — in other words, the contract already exists in
+`out/cms-release.json`, what is missing is something to execute it per platform. Proving it on the three
+targets with the real Bota na Rede site turns the hello-world into a showcase and
+a canary at the same time.
 
-### A restrição que molda o desenho: a regra de API do pacote
+### The constraint that shapes the design: the package API rule
 
-O README da SDK estabelece: para API/host, o pacote guarda **só contratos**;
-implementações com rede, segredos e adapters de host **nunca** entram no
-pacote, e `pnpm verify` impõe isso no tarball. Logo, implementação lateral
-significa, literalmente, ao lado:
+The SDK README states: for API/host, the package holds **only contracts**;
+implementations with networking, secrets and host adapters **never** enter the
+package, and `pnpm verify` enforces this on the tarball. So a side-by-side implementation
+means, literally, alongside:
 
-1. **Na SDK (contrato + tradução pura):** novo subpath
-   `@botanarede/sdk/deploy` com tipos (`DeployAdapter`, `DeployPlan`,
-   `DeployResult`, matriz de capacidades) e geradores puros que traduzem
-   `cms-release.json` para `_headers`/`_redirects` (Cloudflare/Netlify) e
-   para o artefato/workflow do GitHub Pages. Sem rede, sem credencial, sem
-   dependência nova no núcleo. É o mesmo padrão de `HostPublisher`/
-   `HostConfigWriter`, que hoje são só tipos.
-2. **Fora da SDK (execução):** pacote irmão `@botanarede/deploy` (repo
-   próprio ou `packages/` fora do tarball publicado) com os três adapters
-   que falam com as plataformas e um comando `botanarede-deploy` (ou plugin
-   da CLI). Credenciais vivem só em secrets de CI, referenciadas por nome.
-3. **No consumidor (este repo, virando o site da Bota na Rede):** `site.json`
-   é o documento do tenant; `deploy.json` declara alvos/domínios; o CI builda
-   **uma vez** e publica o mesmo artefato nos três, com smoke pós-deploy.
-   A home referencia as funcionalidades e linka os três deploys — prova viva.
+1. **In the SDK (contract + pure translation):** a new subpath
+   `@botanarede/sdk/deploy` with types (`DeployAdapter`, `DeployPlan`,
+   `DeployResult`, capability matrix) and pure generators that translate
+   `cms-release.json` into `_headers`/`_redirects` (Cloudflare/Netlify) and
+   into the GitHub Pages artifact/workflow. No networking, no credentials, no
+   new dependency in the core. It is the same pattern as `HostPublisher`/
+   `HostConfigWriter`, which today are only types.
+2. **Outside the SDK (execution):** a sibling package `@botanarede/deploy` (its own
+   repo or `packages/` outside the published tarball) with the three adapters
+   that talk to the platforms and a `botanarede-deploy` command (or a CLI
+   plugin). Credentials live only in CI secrets, referenced by name.
+3. **In the consumer (this repo, becoming the Bota na Rede site):** `site.json`
+   is the tenant document; `deploy.json` declares targets/domains; CI builds
+   **once** and publishes the same artifact to all three, with a post-deploy smoke test.
+   The home page references the features and links the three deploys — living proof.
 
-Se um dia o mantenedor quiser deploy dentro da CLI principal, é decisão de mudar a
-regra de API com ADR — não é pré-requisito para nada aqui.
+If one day the maintainer wants deploy inside the main CLI, that is a decision to change the
+API rule with an ADR — it is not a prerequisite for anything here.
 
 > **Validation correction (2026-12-16, maintainer direction):** item 2 above is
 > superseded. The maintainer decided that the whole deploy capability (pure
@@ -73,46 +73,46 @@ regra de API com ADR — não é pré-requisito para nada aqui.
 > an ADR" case of the paragraph above, so that ADR is now a prerequisite
 > (Story 0). See §6.1.
 
-### Comparativo dos alvos (fontes oficiais, dez/2026)
+### Target comparison (official sources, Dec 2026)
 
-| Critério | GitHub Pages | Cloudflare Pages | Netlify |
+| Criterion | GitHub Pages | Cloudflare Pages | Netlify |
 |---|---|---|---|
-| Deploy em CI | Actions oficiais + OIDC, **sem segredo** | Wrangler + token escopado Pages:Edit | CLI + PAT amplo (elo fraco) |
-| Preview por PR | ✗ | ✓ branch + alias + Access opcional | ✓ preview/alias |
-| `_headers` (CSP do manifest) | ✗ (só meta parcial) | ✓ | ✓ |
-| Redirects | ✗ | ✓ | ✓ (mais rico) |
-| 404 customizado | ✓ | ✓ | ✓ |
-| Base path | `/<repo>/` sem domínio | `/` | `/` |
-| Rollback | redeploy | instantâneo (retenção 30d) | instantâneo, atômico |
-| Free | 1GB/100GB soft; site sempre público; cláusula contra SaaS comercial | 500 deploys/mês | 300 créditos; produção = 15/deploys (~20/mês) |
-| Papel | vitrine/prova | **produção principal** | espelho e prova de portabilidade |
+| Deploy in CI | Official Actions + OIDC, **no secret** | Wrangler + scoped Pages:Edit token | CLI + broad PAT (weak link) |
+| Preview per PR | ✗ | ✓ branch + alias + optional Access | ✓ preview/alias |
+| `_headers` (manifest CSP) | ✗ (partial meta only) | ✓ | ✓ |
+| Redirects | ✗ | ✓ | ✓ (richer) |
+| Custom 404 | ✓ | ✓ | ✓ |
+| Base path | `/<repo>/` without a domain | `/` | `/` |
+| Rollback | redeploy | instant (30d retention) | instant, atomic |
+| Free | 1GB/100GB soft; site always public; clause against commercial SaaS | 500 deploys/month | 300 credits; production = 15/deploy (~20/month) |
+| Role | showcase/proof | **main production** | mirror and portability proof |
 
-Consequências práticas:
+Practical consequences:
 
-- **Mesmo artefato, com uma variante:** com domínio customizado nos três, o
-  artefato é idêntico. Sem domínio, GitHub Pages exige base `/sdk-hello-world/`
-  e `baseUrl` de build por destino (sitemap/canonical) — parâmetro de build,
-  nunca constante do `site.json`.
-- **Capacidades declaradas, nunca fingidas:** no GitHub Pages os headers de
-  segurança do manifest não são aplicados; o plano de deploy avisa isso em
-  vez de fingir. CSP via `<meta>` é fallback parcial.
-- **Preview só em Cloudflare/Netlify**; GitHub Pages é só produção.
-- **Papel e ordem são coisas separadas:** a coluna "Papel" descreve o uso
-  pretendido de cada alvo; a ordem de implementação dos adapters (GitHub
-  Pages primeiro) está em §4 e §6.6.
-- **Netlify pune CI que publica a cada merge** (créditos): produção nele pode
-  ser em tag/release ou com gate manual, mantendo preview em PR.
-- **Smoke pós-deploy é parte do contrato:** `/` 200, `/version.json` com SHA
-  e versão da SDK esperados, asset com hash + cache imutável, 404 real com
-  página customizada, headers onde suportado. Falha em produção dispara
-  rollback onde houver e alerta onde não houver.
+- **Same artifact, with one variant:** with a custom domain on all three, the
+  artifact is identical. Without a domain, GitHub Pages requires the base `/sdk-hello-world/`
+  and a per-destination build `baseUrl` (sitemap/canonical) — a build parameter,
+  never a constant in `site.json`.
+- **Capabilities declared, never faked:** on GitHub Pages the manifest security
+  headers are not applied; the deploy plan warns about this instead of
+  pretending. CSP via `<meta>` is a partial fallback.
+- **Preview only on Cloudflare/Netlify**; GitHub Pages is production only.
+- **Role and order are separate things:** the "Role" column describes the intended
+  use of each target; the adapter implementation order (GitHub
+  Pages first) is in §4 and §6.6.
+- **Netlify punishes CI that publishes on every merge** (credits): production on it can
+  be on tag/release or behind a manual gate, keeping preview on PRs.
+- **Post-deploy smoke is part of the contract:** `/` 200, `/version.json` with the expected SHA
+  and SDK version, hashed asset + immutable cache, a real 404 with a
+  custom page, headers where supported. A production failure triggers
+  rollback where there is one and an alert where there is not.
 
-## 3. Garantias anti-regressão (PRs na SDK não atrapalham os outros stories)
+## 3. Anti-regression guarantees (SDK PRs do not get in the way of the other stories)
 
-1. **Superfície nova, zero toque no existente:** subpath novo
-   `@botanarede/sdk/deploy`; nenhum export atual muda, nenhum arquivo de
-   render/schemas/registry/components é alterado. PR que tocar nesses
-   caminhos está fora do escopo da epic e volta.
+1. **New surface, zero touch on what exists:** a new subpath
+   `@botanarede/sdk/deploy`; no current export changes, no render/schemas/registry/components
+   file is changed. A PR that touches those
+   paths is outside the epic's scope and goes back.
    > **Validation correction:** "zero touch" is not literally possible. A new
    > subpath must change `package.json` (`exports`, `files`),
    > `tsdown.config.ts` (new entry), `scripts/verify-package.mjs`
@@ -122,90 +122,90 @@ Consequências práticas:
    > `AGENTS.md` (API rule). The rule should read: no existing export,
    > runtime module or test changes behaviour; the files listed above change
    > only to add `deploy`. See §6.2.
-2. **Gate de fronteira estendido:** `pnpm verify` ganha
-   `verify-deploy-boundary` provando que o subpath novo não importa rede,
-   `fs` de escrita fora do plano, nem credencial — a regra de API continua
-   imposta por máquina, não por revisão.
+2. **Extended boundary gate:** `pnpm verify` gains
+   `verify-deploy-boundary` proving that the new subpath does not import networking,
+   write `fs` outside the plan, or credentials — the API rule stays
+   machine-enforced, not review-enforced.
    > **Validation correction:** with the adapters inside the SDK, `deploy`
    > does spawn processes (the host CLIs). The gate becomes: process spawn
    > allowed only under `dist/deploy/`, no other entry reaches `deploy`, and
    > `deploy` reads no environment and holds no credential. Extend the two
    > existing scripts instead of adding a third one. See §6.2.
-3. **Golden tests do artefato:** fixtures de `cms-release.json` →
-   `_headers`/`_redirects` esperados, byte a byte. E snapshot do `out/` do
-   canário antes/depois: se o deploy mudar um byte do site gerado, o teste
-   acusa.
-4. **Canário consumidor:** este repo pinado na versão candidata builda e faz
-   smoke antes do merge na SDK; bump de SDK aqui é PR separado.
-5. **PRs pequenos e empilháveis por story**, branch `epic/deploy` com PRs
-   filhos ou PRs diretos pequenos na `main` com checks obrigatórios
-   (typecheck, lint, test, build, verify) e revisão humana. Sem flag de
-   runtime: código novo só executa quem importa o subpath novo.
-6. **Versionamento da casa:** patch bump + linha no CHANGELOG, sem breaking.
-   Reversão é `git revert` do PR da story — nada mais depende dele.
+3. **Golden tests of the artifact:** `cms-release.json` fixtures →
+   expected `_headers`/`_redirects`, byte for byte. And a snapshot of the canary's
+   `out/` before/after: if deploy changes one byte of the generated site, the test
+   catches it.
+4. **Consumer canary:** this repo, pinned to the candidate version, builds and runs
+   smoke before the merge in the SDK; an SDK bump here is a separate PR.
+5. **Small, stackable PRs per story**, an `epic/deploy` branch with child PRs
+   or small direct PRs to `main` with required checks
+   (typecheck, lint, test, build, verify) and human review. No runtime
+   flag: new code only runs for whoever imports the new subpath.
+6. **House versioning:** patch bump + a CHANGELOG line, no breaking change.
+   Reverting is a `git revert` of the story PR — nothing else depends on it.
    > **Validation correction:** story PRs carry no version bump. A bump is a
    > separate release PR in the SDK repository,
    > made only with the maintainer's explicit approval of the version and the file
    > list. No `v*` tag is pushed (it triggers `.github/workflows/release.yml`).
-7. **Credenciais fora da SDK e fora do `site.json`:** nomes padronizados de
-   secrets no CI do consumidor; GitHub Pages sem segredo (OIDC); token
-   Cloudflare escopado e com expiração; PAT Netlify em usuário robô dedicado.
-8. **Delegação com o mesmo protocolo:** o agente contribuidor implementa uma story por vez, em
-   branch `agent/<issue>-<slug>`, PR revisado, nunca merge. Acesso dele à
-   `botanarede/sdk` só é concedido quando a primeira story da SDK for
-   delegada, e retirado se a delegação deixar de ser recorrente.
+7. **Credentials outside the SDK and outside `site.json`:** standardized secret
+   names in the consumer's CI; GitHub Pages with no secret (OIDC); a scoped
+   Cloudflare token with expiration; a Netlify PAT on a dedicated robot user.
+8. **Delegation under the same protocol:** the contributing agent implements one story at a time, on
+   branch `agent/<issue>-<slug>`, reviewed PR, never a merge. Its access to
+   `botanarede/sdk` is only granted when the first SDK story is
+   delegated, and withdrawn if the delegation stops being recurring.
    > **Validation correction:** the agent works from a fork with Read access,
    > not from a branch with Write access, because branch protection and
    > rulesets are not available on these private repositories (§6.4).
 
-## 4. Plano por stories (papéis por story)
+## 4. Plan by stories (roles per story)
 
-- **Story 0 — ADR e contrato** *(Architect + PM)*: ADR "deploy lateral atrás
-  de contrato", tipos `DeployAdapter`/capacidades/plano/resultado, matriz de
-  capacidades dos três alvos. Gate: revisão do mantenedor; nenhum código de rede.
+- **Story 0 — ADR and contract** *(Architect + PM)*: ADR "side-by-side deploy behind
+  a contract", `DeployAdapter`/capabilities/plan/result types, capability matrix of
+  the three targets. Gate: maintainer review; no networking code.
   > **Validation correction:** the ADR now amends the SDK API rule
   > (`README.md` "API rule", `AGENTS.md` "API rule (absolute)", the doc
   > comment of `src/contracts/render/host-adapter.ts`, the comments in
   > `scripts/verify-package.mjs`). Story 0 also carries the `verify-package.mjs` /
   > `verify-boundaries.mjs` changes, so the gate exists before any adapter
   > code.
-- **Story 1 — Geradores puros** *(Dev + QA)*: `cms-release.json` →
-  `_headers`/`_redirects`/plano GitHub Pages, golden tests,
-  `verify-deploy-boundary`. Gate: verify verde, snapshot do canário intacto.
-- **Story 2 — Adapter GitHub Pages** *(Dev + DevOps)*: workflow gerado,
-  OIDC, environment `github-pages`, aviso de headers não suportados.
-  Gate: site no ar a partir do CI deste repo, smoke verde.
-- **Story 3 — Adapter Cloudflare Pages** *(Dev + DevOps)*: Wrangler,
-  preview por PR com alias, `_headers`/`_redirects`, rollback.
-  Gate: preview em PR + produção com headers do manifest conferidos.
-- **Story 4 — Adapter Netlify** *(Dev + DevOps)*: CLI, draft/alias em PR,
-  produção com gate (créditos), rollback. Gate: idem, com custo registrado.
-- **Story 5 — CI três alvos + smoke** *(DevOps + QA)*: build único, deploy
-  paralelo por environment, concurrency por alvo, smoke e registro das três
-  URLs/IDs, falha parcial reexecutável. Gate: merge publica nos três.
-- **Story 6 — Site da Bota na Rede** *(UX + Tech Writer + Dev)*: `site.json`
-  institucional (funcionalidades, deploy com links dos três, tenant
-  autogerenciado), domínio principal no Cloudflare Pages. Gate: os três
-  links vivos na home, smoke verde nos três.
-- **Story 7 — Docs e operação** *(Tech Writer + DevOps)*: guia de deploy na
-  SDK substituindo o "suba com sua ferramenta", rotação de tokens, runbook
-  de rollback, limites de plano. Gate: um consumidor novo publica seguindo
-  só o guia.
+- **Story 1 — Pure generators** *(Dev + QA)*: `cms-release.json` →
+  `_headers`/`_redirects`/GitHub Pages plan, golden tests,
+  `verify-deploy-boundary`. Gate: verify green, canary snapshot intact.
+- **Story 2 — GitHub Pages adapter** *(Dev + DevOps)*: generated workflow,
+  OIDC, `github-pages` environment, warning about unsupported headers.
+  Gate: site live from this repo's CI, smoke green.
+- **Story 3 — Cloudflare Pages adapter** *(Dev + DevOps)*: Wrangler,
+  preview per PR with alias, `_headers`/`_redirects`, rollback.
+  Gate: preview on a PR + production with manifest headers checked.
+- **Story 4 — Netlify adapter** *(Dev + DevOps)*: CLI, draft/alias on PRs,
+  production behind a gate (credits), rollback. Gate: same, with cost recorded.
+- **Story 5 — Three-target CI + smoke** *(DevOps + QA)*: single build, parallel
+  deploy per environment, concurrency per target, smoke and a record of the three
+  URLs/IDs, partial failure re-runnable. Gate: a merge publishes to all three.
+- **Story 6 — Bota na Rede site** *(UX + Tech Writer + Dev)*: institutional
+  `site.json` (features, deploy with links to all three, self-managed
+  tenant), main domain on Cloudflare Pages. Gate: the three
+  links live on the home page, smoke green on all three.
+- **Story 7 — Docs and operations** *(Tech Writer + DevOps)*: a deploy guide in the
+  SDK replacing "upload with your own tool", token rotation, rollback
+  runbook, plan limits. Gate: a new consumer publishes following
+  only the guide.
 
-Ordem pensada para provar cedo com risco mínimo: contrato e geradores não
-tocam runtime; GitHub Pages não precisa de segredo; Cloudflare vira produção;
-Netlify entra já sabendo o custo.
+Order designed to prove things early with minimal risk: contract and generators do not
+touch the runtime; GitHub Pages needs no secret; Cloudflare becomes production;
+Netlify comes in already knowing the cost.
 
-## 5. O que este estudo não decide (precisa do mantenedor)
+## 5. What this study does not decide (needs the maintainer)
 
-- Domínios/hostnames de cada alvo e qual é o canônico da Bota na Rede.
-- Contas Cloudflare/Netlify: já existem? Quem cria projeto/site e tokens.
-- Produção no Netlify a cada merge, em tag, ou com gate manual (créditos).
-- ~~Se `@botanarede/deploy` nasce em repo próprio ou como pacote irmão.~~
+- Domains/hostnames for each target and which one is the canonical Bota na Rede one.
+- Cloudflare/Netlify accounts: do they already exist? Who creates the project/site and tokens.
+- Netlify production on every merge, on tag, or behind a manual gate (credits).
+- ~~Whether `@botanarede/deploy` is born in its own repo or as a sibling package.~~
   **Decided by the maintainer (2026-12-16):** neither; it lives in
   `botanarede/sdk` as `@botanarede/sdk/deploy` (§6.1).
-- Endurecer o usuário de execução do agente (sem sudo/docker) antes da
-  primeira delegação com escrita na SDK.
+- Harden the agent execution user (no sudo/docker) before the
+  first delegation with write access to the SDK.
 
 ## 6. Validation and answers (Architect + PM, 2026-12-16)
 
