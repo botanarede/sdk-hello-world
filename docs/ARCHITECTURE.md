@@ -6,16 +6,16 @@ Pesquisa de práticas de mercado feita em 2026-12-16.
 
 ## Categorias
 
-### 1. Orquestração de agentes (transporte assíncrono)
-- O orquestrador aceita a tarefa rápido e devolve um id de run; o cliente
-  faz polling do estado a cada 20–30s com deadline total. Nenhuma conexão
-  fica aberta tempo suficiente para o timeout de ~120s de um proxy na frente
-  (por exemplo o 524 do Cloudflare).
-- Approval gates aprovam uma ação vinculada (diff/comando exato, destino,
-  expiração), nunca um "sim" genérico. Merge e deploy de produção nunca são
-  automáticos.
-- Idempotência por tarefa (repo + issue + tentativa) e 1 run ativo por
-  issue/branch, para retry não duplicar PR.
+### 1. Orquestration of agent tasks (asynchronous transport)
+- The orchestrator accepts the task quickly and returns a run ID; the user
+  polls the state every 20–30s with a total deadline. No connection
+  stays open long enough for the ~120s timeout of a proxy in front
+  (for example the 524 of Cloudflare).
+- Approval gates approve a linked action (diff/exact command, destination,
+  expiration), never a generic "yes". Merge and production deploy are
+  never automatic.
+- Idempotence per task (repo + issue + attempt) and 1 active run per
+  issue/branch, to prevent retry from duplicating PR.
 
 ### 2. Sandbox e credenciais do agente
 - A fronteira é o ambiente, não o prompt: usuário/container dedicado por run,
@@ -33,8 +33,7 @@ Pesquisa de práticas de mercado feita em 2026-12-16.
   Verificar entitlement do plano para repo privado antes de depender disso.
 - Agente como colaborador externo com Write só no repo da tarefa; branches
   `agent/<issue>-<slug>`; nunca aprova o próprio PR nem faz merge.
-- PR para `botanarede/sdk` exige motivação, impacto nos clientes existentes,
-  testes e nota de compatibilidade/semver.
+- PR para `botanarede/sdk` exige motivação, testes e nota de compatibilidade/semver.
 
 ### 4. Distribuição da SDK para o consumidor
 - Alvo: `@botanarede/sdk` publicado no GitHub Packages (privado) pela CI da

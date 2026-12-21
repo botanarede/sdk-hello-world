@@ -1,13 +1,13 @@
 {
   "site": {
-    "locale": "pt-BR",
+    "locale": "en",
     "timeZone": "America/Bahia",
     "title": "Botanarede SDK — Hello World",
     "baseUrl": "https://example.com",
-    "description": "Consumidor vivo e canário do Botanarede SDK: site declarativo renderizado pela CLI botanarede.",
+    "description": "Live consumer and canary of the Botanarede SDK: declarative site rendered by the botanarede CLI.",
     "nav": [
       {
-        "label": "Início",
+        "label": "Home",
         "href": "/"
       }
     ],
@@ -54,12 +54,12 @@
             "props": {
               "heading": "Hello, world",
               "paragraphs": [
-                "Esta página é declarativa: todo o conteúdo vive em site.json, como documento do tenant, e o Botanarede SDK valida, resolve os componentes e renderiza uma pasta estática.",
-                "O motor embute React no render e na hidratação; o projeto consumidor declara só @botanarede/sdk e zod. Este repo é o canário: se uma versão nova da SDK quebra um consumidor real, quebra aqui primeiro."
+                "This page is declarative: all content lives in site.json, as the tenant document, and the Botanarede SDK validates, resolves the components and renders a static folder.",
+                "The React render engine embeds React in render and hydration; the consumer project declares only @botanarede/sdk and zod. This repo is the canary: if a new SDK version breaks a real consumer, it breaks here first."
               ],
               "tags": [
-                "declarativo",
-                "canário",
+                "declarative",
+                "canary",
                 "tenant-agnostic"
               ]
             }
@@ -69,11 +69,11 @@
             "type": "CtaBanner",
             "slot": "main",
             "props": {
-              "title": "Pronto para o próximo passo",
+              "title": "Ready for the next step",
               "lines": [
-                "Edite site.json, rode botanarede build e sirva a pasta out/ em qualquer host estático."
+                "Edit site.json, run botanarede build and serve the out/ folder on any static host."
               ],
-              "ctaLabel": "Voltar ao início",
+              "ctaLabel": "Back to the beginning",
               "ctaHref": "/"
             }
           }

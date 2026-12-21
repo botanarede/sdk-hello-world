@@ -28,7 +28,7 @@ Cada run começa uma conversa nova, sem memória. O pacote enviado inclui:
    qualquer merge.
 5. Recurso novo da SDK nasce como issue em `botanarede/sdk` com a fricção
    observada aqui; implementação na SDK segue o mesmo protocolo, com nota de
-   compatibilidade para os clientes existentes.
+   follows the same protocol.
 6. Todo run registra issue, branch, SHA, tempo, custo e resultado, para a
    decisão de delegar ser empírica, não impressão.
 

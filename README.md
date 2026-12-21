@@ -1,17 +1,15 @@
 # Botanarede SDK — Hello World
 
-Consumidor vivo, playground e canário do **Botanarede SDK**
-(`botanarede/sdk`, produto principal, com clientes já em produção).
+Live consumer, playground and canary of the **Botanarede SDK**
+(`botanarede/sdk`, main product, with production deployments).
 
-Este repositório existe para:
+This repository exists to:
 
-1. **Customizar e testar** os recursos da SDK como um consumidor real faria —
-   só `site.json` declarativo, sem atalhos internos.
-2. **Expor** o resultado de forma segura como site estático (GitHub Pages
-   primeiro, depois Cloudflare Pages e Netlify; ver
+1. **Customize and test** SDK features as a real consumer would — using only declarative `site.json`, no internal shortcuts.
+2. **Expose** the result safely as a static site (GitHub Pages first, then Cloudflare Pages and Netlify; see
    [docs/DEPLOY-STUDY.md](docs/DEPLOY-STUDY.md)).
-3. **Propor novos recursos** da SDK a partir de fricção real de uso, via issue
-   e PR em `botanarede/sdk` — nunca mexendo na SDK a partir daqui.
+3. **Propose new SDK features** from real-world friction, via issue
+   and PR in `botanarede/sdk` — never modifying the SDK from here.
 
 ## Como funciona
 
