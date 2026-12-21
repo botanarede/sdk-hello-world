@@ -44,6 +44,8 @@ resulting `botanarede-sdk-0.1.3.tgz` renamed to
 `botanarede-sdk-0.1.3-147f15b.tgz`. Tarball SHA-256:
 `58f7e10205446b0b3c636a7dd2100b743127566d6bd7e1b793c4963c6085fbac`.
 
+**SDK refresh**: packed from `botanarede/sdk` main commit `6b69fd5a755b52426f2a6de394d94884264cbb2d` with `pnpm pack`, resulting in `botanarede-sdk-0.1.3-6b69fd5.tgz`. Tarball SHA-256: `db896c64747c085915ec428235f534ea3fe69e9e029e617ba1d0f05c78202daf`.
+
 Requirements: Node >= 22.12, pnpm 10.13.1 (via corepack).
 
 ## Governance
