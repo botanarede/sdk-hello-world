@@ -1,0 +1,125 @@
+{
+  "site": {
+    "locale": "en",
+    "timeZone": "America/Bahia",
+    "title": "Botanarede Landing",
+    "baseUrl": "https://example.com",
+    "description": "Isolated declarative showcase of the Botanarede SDK, built only from implemented features.",
+    "nav": [
+      { "label": "Home", "href": "/" },
+      { "label": "Showcase", "href": "/#showcase" },
+      { "label": "About", "href": "/#about" }
+    ],
+    "menuLinks": [
+      { "label": "Home", "href": "/" },
+      { "label": "Showcase", "href": "/#showcase" },
+      { "label": "About", "href": "/#about" },
+      { "label": "Contact", "href": "mailto:hello@example.com" }
+    ],
+    "menuLabel": "Menu",
+    "closeLabel": "Close",
+    "logo": {
+      "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Ccircle cx='18' cy='18' r='16' fill='%231e7a4f'/%3E%3Cpath d='M18 8c4 4 4 10 0 16-4-6-4-12 0-16z' fill='%23ffffff'/%3E%3C/svg%3E",
+      "alt": "Botanarede Landing logo"
+    },
+    "colors": {
+      "bg": "#f7f5ef",
+      "surface": "#ffffff",
+      "text": "#1c2420",
+      "textMuted": "#5c6a63",
+      "accent": "#1e7a4f",
+      "accentHover": "#16603d",
+      "accentContrast": "#ffffff",
+      "border": "#d9e2dc",
+      "accent2": "#d97706",
+      "accent2Hover": "#b45309",
+      "accent2Contrast": "#ffffff"
+    }
+  },
+  "tenant": {
+    "tenantId": "botanarede-landing",
+    "name": "Botanarede Landing",
+    "features": {},
+    "layouts": [
+      {
+        "id": "site",
+        "slots": [
+          { "id": "header" },
+          { "id": "main" },
+          { "id": "footer" }
+        ]
+      }
+    ],
+    "metadata": {
+      "version": "1",
+      "createdAt": "2026-12-21T00:00:00.000Z"
+    },
+    "pages": [
+      {
+        "id": "home",
+        "route": "/",
+        "title": "Botanarede Landing",
+        "layoutId": "site",
+        "sections": [
+          {
+            "id": "intro",
+            "type": "TextMedia",
+            "slot": "main",
+            "props": {
+              "heading": "Botanarede Landing",
+              "paragraphs": [
+                "An isolated showcase of every declarative capability the Botanarede SDK already implements, added one task at a time.",
+                "This first step proves the site chrome: header, navigation, footer and floating contact, all declared in one document."
+              ],
+              "tags": ["declarative", "showcase", "task 1"]
+            }
+          },
+          {
+            "id": "footer",
+            "type": "SiteFooter",
+            "slot": "footer",
+            "props": {
+              "brandName": "Botanarede Landing",
+              "tagline": "Declarative sites, rendered statically.",
+              "linksHeading": "Explore",
+              "quickLinks": [
+                { "label": "Home", "href": "/" },
+                { "label": "Showcase", "href": "/#showcase" },
+                { "label": "About", "href": "/#about" }
+              ],
+              "socialHeading": "Follow",
+              "social": [
+                { "platform": "Instagram", "url": "https://example.com/instagram", "icon": "instagram" },
+                { "platform": "YouTube", "url": "https://example.com/youtube", "icon": "youtube" }
+              ],
+              "hoursHeading": "Hours",
+              "hours": [
+                { "day": "Monday to Friday", "value": "9:00 to 18:00" },
+                { "day": "Saturday", "value": "9:00 to 13:00" }
+              ],
+              "about": [
+                "Synthetic showcase content. Every section on this page is declared in landing/site.json and rendered by the vendored SDK."
+              ],
+              "location": {
+                "heading": "Location",
+                "address": "100 Example Street, Example City"
+              },
+              "copyrightYear": 2026,
+              "rightsText": "All rights reserved."
+            }
+          },
+          {
+            "id": "floating-contact",
+            "type": "FloatingContact",
+            "slot": "footer",
+            "props": {
+              "href": "mailto:hello@example.com",
+              "label": "Email us",
+              "icon": "mail"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
