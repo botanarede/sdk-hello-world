@@ -106,6 +106,14 @@
           "accent2": "#EE7145",
           "accent2Contrast": "#FFFFFF"
         }
+      },
+      "fonts": {
+        "heading": [
+          "serif"
+        ],
+        "body": [
+          "sans-serif"
+        ]
       }
     },
     "jsonLd": [
@@ -1242,6 +1250,20 @@
             "slot": "main",
             "props": {
               "content": "# Draft lab\n\nThis page declares `feature: draftLab`, and `tenant.features.draftLab` is `false`, yet the static build still emits it and lists it in `sitemap.xml`. That is the recorded gap: page and section feature gates exist in the contract, but the static engine does not honor them yet."
+            }
+          },
+          {
+            "id": "theme-proof",
+            "type": "CtaBanner",
+            "surface": "light",
+            "props": {
+              "title": "Theme proof: identity colors and font stacks",
+              "lines": [
+                "Accent blue #178AC0, accent2 orange #EE7145 and cloud #BDDCEF come from the logo and are declared once in site.colors and site.theme.surfaces.",
+                "Headings use the declared serif stack and body text the declared sans-serif stack, both emitted from site.theme.fonts. Named webfonts would need fontFaces asset bytes through the render input, with no CLI surface in this SDK version, and validation rejects named families without a face, so generic stacks keep the proof honest and fast."
+              ],
+              "ctaLabel": "Read the preview guide",
+              "ctaHref": "https://example.com/landing-readme"
             }
           }
         ]
