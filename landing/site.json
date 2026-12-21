@@ -777,6 +777,164 @@
             }
           },
           {
+            "id": "contact-tabs",
+            "type": "ContactTabs",
+            "slot": "main",
+            "props": {
+              "defaultTab": "sdk-contact",
+              "tabs": [
+                {
+                  "id": "sdk-contact",
+                  "label": "SDK (open source)",
+                  "content": "SDK contact panel",
+                  "sections": [
+                    {
+                      "id": "sdk-contact-intro",
+                      "type": "TextMedia",
+                      "props": {
+                        "heading": "Talk about the SDK",
+                        "paragraphs": [
+                          "The SDK is open source: read the contracts, run the examples, open an issue. This panel is a nested section declared inside a tab, no custom code.",
+                          "Try it: add #cms-contact to the URL and this tab group opens on the CMS panel. The hash selects the tab."
+                        ],
+                        "tags": [
+                          "open source",
+                          "declarative",
+                          "hash tabs"
+                        ],
+                        "links": [
+                          {
+                            "label": "sdk@example.com",
+                            "href": "mailto:sdk@example.com"
+                          },
+                          {
+                            "label": "Example repository",
+                            "href": "https://example.com/sdk"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "cms-contact",
+                  "label": "CMS (self-managed)",
+                  "content": "CMS contact panel",
+                  "sections": [
+                    {
+                      "id": "cms-contact-intro",
+                      "type": "TextMedia",
+                      "props": {
+                        "heading": "Talk about the CMS",
+                        "paragraphs": [
+                          "The CMS is the self-managed platform being built on the SDK: you run it, your documents stay yours, the same declarative sections render.",
+                          "Practical example: this whole landing is one document. The CMS edits documents like it; the SDK renders them anywhere static."
+                        ],
+                        "tags": [
+                          "self-managed",
+                          "SaaS",
+                          "playground"
+                        ],
+                        "links": [
+                          {
+                            "label": "cms@example.com",
+                            "href": "mailto:cms@example.com"
+                          },
+                          {
+                            "label": "Example playground",
+                            "href": "https://example.com/playground"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "support-contact",
+                  "label": "Support",
+                  "content": "Support panel",
+                  "sections": [
+                    {
+                      "id": "support-intro",
+                      "type": "CtaBanner",
+                      "props": {
+                        "title": "Stuck on an example?",
+                        "lines": [
+                          "Write to support@example.com with the section name and what you declared. Synthetic address for this showcase."
+                        ],
+                        "ctaLabel": "Email support",
+                        "ctaHref": "mailto:support@example.com"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "contact-tabs-advanced",
+            "type": "ContactTabsAdvanced",
+            "slot": "main",
+            "surface": "light",
+            "props": {
+              "defaultTab": "adv-sdk",
+              "tabGroupId": "landing-contact-group",
+              "tabs": [
+                {
+                  "id": "adv-sdk",
+                  "label": "SDK path",
+                  "content": "Advanced tabs declare a tabGroupId so panels can stay in sync across components. In this static build the tab-sync behavior is typed but has no handler yet, so switching works locally and nothing is faked. SDK questions: sdk@example.com."
+                },
+                {
+                  "id": "adv-cms",
+                  "label": "CMS path",
+                  "content": "Same document, managed editing: the CMS path is for teams who want the panel, preview and publishing around the SDK. CMS questions: cms@example.com."
+                },
+                {
+                  "id": "adv-playground",
+                  "label": "Playground",
+                  "content": "Practical example: change a tab label in the document, rebuild, and the panel follows. That is the whole integration. Playground: https://example.com/playground."
+                }
+              ]
+            }
+          },
+          {
+            "id": "playground-dialog",
+            "type": "SectionDialog",
+            "slot": "main",
+            "props": {
+              "triggerLabel": "Open the playground notes",
+              "title": "Playground notes",
+              "closeLabel": "Close playground notes",
+              "prompt": "A modal declared in the document. Open it with the button, or load this page with #playground-dialog in the URL.",
+              "hash": "playground-dialog",
+              "sections": [
+                {
+                  "id": "dialog-intro",
+                  "type": "TextMedia",
+                  "props": {
+                    "heading": "What you are looking at",
+                    "paragraphs": [
+                      "This dialog, its trigger and the nested section inside it are declared in the same document as the rest of the landing. Escape or the close button returns focus to the trigger.",
+                      "Honest state: behaviors are typed in the SDK but static output has no handlers yet, so motion here is the browser and the carousel crossfade only."
+                    ],
+                    "tags": [
+                      "modal",
+                      "hash",
+                      "nested sections"
+                    ],
+                    "links": [
+                      {
+                        "label": "hello@example.com",
+                        "href": "mailto:hello@example.com"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
             "id": "footer",
             "type": "SiteFooter",
             "slot": "footer",
