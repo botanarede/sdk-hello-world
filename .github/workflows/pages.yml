@@ -31,7 +31,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Build site
-        run: pnpm run build
+        run: pnpm run build --base-path /sdk-hello-world/
       - name: Compute deploy plan
         run: pnpm run deploy-plan
       - name: Smoke test
