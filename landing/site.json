@@ -592,6 +592,130 @@
             }
           },
           {
+            "id": "catalog",
+            "type": "MenuList",
+            "slot": "main",
+            "props": {
+              "heading": "Example catalog, priced rows in tabs",
+              "tabs": [
+                {
+                  "label": "SDK",
+                  "value": "sdk"
+                },
+                {
+                  "label": "CMS",
+                  "value": "cms"
+                },
+                {
+                  "label": "Playground",
+                  "value": "playground"
+                }
+              ],
+              "tabField": "group",
+              "currency": "USD",
+              "locale": "en-US",
+              "showImages": true,
+              "showDescription": true,
+              "emptyMessage": "No examples in this tab yet.",
+              "items": [
+                {
+                  "group": "sdk",
+                  "name": "Declarative site document",
+                  "origin": "Open source",
+                  "description": "One JSON document describes pages, sections, theme and SEO. This page is the example.",
+                  "price": 0,
+                  "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23178AC0%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2218%22/%3E%3C/svg%3E",
+                  "order": 1
+                },
+                {
+                  "group": "sdk",
+                  "name": "Static build and deploy plan",
+                  "origin": "Open source",
+                  "description": "Build to plain files and plan the deploy for GitHub Pages, with gaps reported.",
+                  "price": 0,
+                  "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23178AC0%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2218%22/%3E%3C/svg%3E",
+                  "order": 2
+                },
+                {
+                  "group": "sdk",
+                  "name": "Section library, 23 types",
+                  "origin": "Open source",
+                  "description": "Hero, grids, tabs, forms and more, each declared with typed props.",
+                  "price": 0,
+                  "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23178AC0%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2218%22/%3E%3C/svg%3E",
+                  "order": 3
+                },
+                {
+                  "group": "cms",
+                  "name": "Self-managed workspace",
+                  "origin": "SaaS example",
+                  "description": "Edit the same document in a panel, preview, then publish. Synthetic example price.",
+                  "price": 29,
+                  "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23178AC0%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2218%22/%3E%3C/svg%3E",
+                  "order": 4
+                },
+                {
+                  "group": "cms",
+                  "name": "Team seats and roles",
+                  "origin": "SaaS example",
+                  "description": "Invite editors with roles per site. Synthetic example price per seat.",
+                  "price": 9,
+                  "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23178AC0%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2218%22/%3E%3C/svg%3E",
+                  "order": 5
+                },
+                {
+                  "group": "cms",
+                  "name": "Managed publishing",
+                  "origin": "SaaS example",
+                  "description": "The platform builds and publishes for you. Synthetic example price.",
+                  "price": 19,
+                  "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23178AC0%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2218%22/%3E%3C/svg%3E",
+                  "order": 6
+                },
+                {
+                  "group": "playground",
+                  "name": "Live document playground",
+                  "origin": "Try it",
+                  "description": "Change a value, see the page change. No account, nothing leaves the browser.",
+                  "price": 0,
+                  "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23178AC0%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2218%22/%3E%3C/svg%3E",
+                  "order": 7
+                },
+                {
+                  "group": "playground",
+                  "name": "Example catalog export",
+                  "origin": "Try it",
+                  "description": "Export this catalog as data and reuse it in your own document.",
+                  "price": 0,
+                  "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23178AC0%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22none%22%20stroke%3D%22%23BDDCEF%22%20stroke-width%3D%2218%22/%3E%3C/svg%3E",
+                  "order": 8
+                }
+              ]
+            }
+          },
+          {
+            "id": "catalog-pages",
+            "type": "MenuDisplay",
+            "slot": "main",
+            "props": {
+              "frontLabel": "Front",
+              "backLabel": "Back",
+              "fullscreenLabel": "View fullscreen",
+              "pages": [
+                {
+                  "label": "SDK catalog",
+                  "front": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%221000%22%3E%3Crect%20width%3D%22800%22%20height%3D%221000%22%20fill%3D%22%23178AC0%22/%3E%3Ctext%20x%3D%2256%22%20y%3D%22160%22%20font-family%3D%22sans-serif%22%20font-size%3D%2256%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%3ESDK%20catalog%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22220%22%20width%3D%22420%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22%23BDDCEF%22/%3E%3C/svg%3E",
+                  "back": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%221000%22%3E%3Crect%20width%3D%22800%22%20height%3D%221000%22%20fill%3D%22%2314303F%22/%3E%3Ctext%20x%3D%2256%22%20y%3D%22160%22%20font-family%3D%22sans-serif%22%20font-size%3D%2256%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%3ESDK%20details%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22220%22%20width%3D%22420%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22%23BDDCEF%22/%3E%3C/svg%3E"
+                },
+                {
+                  "label": "CMS catalog",
+                  "front": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%221000%22%3E%3Crect%20width%3D%22800%22%20height%3D%221000%22%20fill%3D%22%23EE7145%22/%3E%3Ctext%20x%3D%2256%22%20y%3D%22160%22%20font-family%3D%22sans-serif%22%20font-size%3D%2256%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%3ECMS%20catalog%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22220%22%20width%3D%22420%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22%23BDDCEF%22/%3E%3C/svg%3E",
+                  "back": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%221000%22%3E%3Crect%20width%3D%22800%22%20height%3D%221000%22%20fill%3D%22%2314303F%22/%3E%3Ctext%20x%3D%2256%22%20y%3D%22160%22%20font-family%3D%22sans-serif%22%20font-size%3D%2256%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%3ECMS%20details%3C/text%3E%3Crect%20x%3D%2256%22%20y%3D%22220%22%20width%3D%22420%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22%23BDDCEF%22/%3E%3C/svg%3E"
+                }
+              ]
+            }
+          },
+          {
             "id": "footer",
             "type": "SiteFooter",
             "slot": "footer",
