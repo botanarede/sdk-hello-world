@@ -1,61 +1,61 @@
-# Protocolo de delegação para agentes
+# Agent delegation protocol
 
-Como uma issue vira implementação delegada sem perder governança.
-Vale para qualquer agente contribuidor, atual ou futuro.
+How an issue becomes a delegated implementation without losing governance.
+Applies to any contributing agent, current or future.
 
-## Pacote da tarefa (autossuficiente)
+## Task packet (self-contained)
 
-Cada run começa uma conversa nova, sem memória. O pacote enviado inclui:
+Each run starts a new conversation, with no memory. The packet sent includes:
 
-- Repo, branch base e branch de trabalho `agent/<issue>-<slug>`.
-- Issue com critério de aceite verificável e comandos de teste exatos.
-- Escopo fechado: o que pode tocar, o que não pode, e o que fazer se travar
-  (parar e reportar, nunca improvisar acesso ou segredo).
-- Formato do retorno: resumo, arquivos alterados, testes rodados com saída,
-  riscos e o que ficou de fora.
+- Repo, base branch and work branch `agent/<issue>-<slug>`.
+- Issue with verifiable acceptance criteria and exact test commands.
+- Closed scope: what may be touched, what may not, and what to do if blocked
+  (stop and report, never improvise access or secrets).
+- Return format: summary, changed files, tests run with output, risks and
+  what was left out.
 
-## Regras
+## Rules
 
-1. Aprovação humana antes de cada run e antes de cada passo consequente
-   (push, abrir PR, deploy). A aprovação mostra o diff/comando exato.
-2. Mudanças entram só por PR. Agente nunca faz merge, nunca aprova o próprio
-   PR, nunca altera `main` direto, nunca recebe segredo em prompt/log. O
-   merge é do mantenedor.
-3. Acesso é mínimo e temporário: só o repo da tarefa, removido ao fim quando
-   não houver delegação recorrente combinada.
-4. PR aberto pelo agente é revisado por humano (ou por um revisor
-   independente a pedido do mantenedor) com diff e testes conferidos antes de
-   qualquer merge.
-5. Recurso novo da SDK nasce como issue em `botanarede/sdk` com a fricção
-   observada aqui; implementação na SDK segue o mesmo protocolo, com nota de
-   compatibilidade para os clientes existentes.
-6. Todo run registra issue, branch, SHA, tempo, custo e resultado, para a
-   decisão de delegar ser empírica, não impressão.
+1. Human approval before each run and before each consequential step
+   (push, opening a PR, deploy). The approval shows the exact diff/command.
+2. Changes land only by PR. An agent never merges, never approves its own
+   PR, never changes `main` directly, never receives secrets in prompt/log.
+   Merging is the maintainer's job.
+3. Access is minimum and temporary: only the task repo, removed at the end
+   when there is no agreed recurring delegation.
+4. A PR opened by an agent is reviewed by a human (or by an independent
+   reviewer at the maintainer's request) with diff and tests checked before
+   any merge.
+5. A new SDK feature starts as an issue in `botanarede/sdk` with the friction
+   observed here; implementation in the SDK follows the same protocol, with
+   a compatibility note.
+6. Every run records issue, branch, SHA, time, cost and result, so the
+   decision to delegate is empirical, not an impression.
 
-## Final de cada revisão
+## End of each review
 
-Toda revisão de PR termina com este bloco, nesta ordem:
+Every PR review ends with this block, in this order:
 
 ```text
 VERDICT: <SHIP | REVISE | REJECT>
-REVIEWED HEAD: <sha do commit revisado>
-CI: <estado dos checks nesse sha>
-MUST-FIX: <itens que bloqueiam o merge, ou none>
-MAY-FIX: <sugestões que não bloqueiam, ou none>
+REVIEWED HEAD: <sha of the reviewed commit>
+CI: <state of the checks at that sha>
+MUST-FIX: <items blocking the merge, or none>
+MAY-FIX: <non-blocking suggestions, or none>
 TRIGGER: <NONE | PLAN <path> | IMPLEMENT <path> | MERGED <sha>>
 ```
 
-O mantenedor só faz merge quando `REVIEWED HEAD` é o head atual do PR, o CI
-está verde e `MUST-FIX` está vazio.
+The maintainer merges only when `REVIEWED HEAD` is the PR's current head,
+CI is green and `MUST-FIX` is empty.
 
 ### TRIGGER
 
-`TRIGGER` é o sinal de início que o mantenedor dá ao agente contribuidor.
-Valores:
+`TRIGGER` is the start signal the maintainer gives the contributing agent.
+Values:
 
-| Valor | Significado |
+| Value | Meaning |
 |---|---|
-| `NONE` | Nada novo pode começar. |
-| `PLAN <path>` | Escrever o artefato de planejamento em `<path>`. |
-| `IMPLEMENT <path>` | Implementar a story aprovada em `<path>`. Exige a story já mergeada com `Status: approved`. |
-| `MERGED <sha>` | O PR entrou em `<sha>`. O agente pode começar o próximo passo da lista combinada. |
+| `NONE` | Nothing new may start. |
+| `PLAN <path>` | Write the planning artifact at `<path>`. |
+| `IMPLEMENT <path>` | Implement the approved story at `<path>`. Requires the story already merged with `Status: approved`. |
+| `MERGED <sha>` | The PR landed in `<sha>`. The agent may start the next step of the agreed list. |
