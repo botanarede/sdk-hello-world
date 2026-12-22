@@ -18,33 +18,28 @@ This repository exists to:
   `botanarede` CLI.
 - The render engine embeds React/react-dom (server render + browser
   hydration). The consumer project declares only `@botanarede/sdk` and `zod`.
-- The SDK version is **pinned exactly** (currently `0.1.3`, commit
-  `147f15b`). An SDK bump is a separate, reviewable PR, so the canary points
+- The SDK version is **pinned exactly** (currently `0.1.4`, from the npm
+  registry). An SDK bump is a separate, reviewable PR, so the canary points
   at regressions precisely.
 
-## Distribution status (important)
+## Distribution
 
-The `@botanarede/sdk` package is still `private: true` and is not published
-to any registry. The supported flow is a vendored tarball with its SHA-256
-committed in this repository (no GitHub Packages, no npm dist-tag, no `v*`
-tag):
+`@botanarede/sdk` is published on the npm registry. This repository pins an
+exact version in `package.json`, and `pnpm-lock.yaml` records its integrity
+hash:
 
 ```bash
-# 1. install and build the site (the tarball is already in vendor/)
 corepack pnpm install --frozen-lockfile
 corepack pnpm build   # botanarede build -> out/ + out/version.json
-corepack pnpm smoke   # checks minimum artifacts + tarball hash
+corepack pnpm smoke   # checks minimum artifacts + installed SDK version
 corepack pnpm dev     # serves locally for customization
 ```
 
-**Tarball origin**: SDK commit `147f15bf767df6d15923e05e3df01e095b652eb8`
-(version 0.1.3), packed in the `botanarede/sdk` repository with
-`pnpm install --frozen-lockfile && pnpm build && pnpm pack`, and the
-resulting `botanarede-sdk-0.1.3.tgz` renamed to
-`botanarede-sdk-0.1.3-147f15b.tgz`. Tarball SHA-256:
-`58f7e10205446b0b3c636a7dd2100b743127566d6bd7e1b793c4963c6085fbac`.
+To move to another SDK version, in its own PR:
 
-**SDK refresh**: packed from `botanarede/sdk` main commit `6b69fd5a755b52426f2a6de394d94884264cbb2d` with `pnpm pack`, resulting in `botanarede-sdk-0.1.3-6b69fd5.tgz`. Tarball SHA-256: `db896c64747c085915ec428235f534ea3fe69e9e029e617ba1d0f05c78202daf`.
+```bash
+corepack pnpm add --save-exact @botanarede/sdk@0.1.4
+```
 
 Requirements: Node >= 22.12, pnpm 10.13.1 (via corepack).
 
