@@ -1,227 +1,291 @@
-# Story: Botanarede Landing — isolated declarative showcase
+# Story: Botanarede landing v1 on SDK 0.1.4
 
 Status: proposed
+Issue: #14
 Persona: Product Manager (story), Developer (tasks)
-SDK pin: vendored tarball `vendor/botanarede-sdk-0.1.3-147f15b.tgz` (0.1.3), unchanged
+SDK pin: `@botanarede/sdk` 0.1.4 from the npm registry, exact, unchanged
 
 ## Goal
 
-Build an isolated landing page test, "Botanarede Landing", that exposes every
-already-implemented, declarative capability of the SDK: all section types,
-site chrome, theming, surfaces, feature flags, SEO/metadata, data bindings
-with synthetic data, and the one built-in animation. Only what the shipped
-0.1.3 tarball actually implements. Nothing invented, no SDK changes.
+Turn this site into the Botanarede landing: a short home and a handful of
+detail pages that show, with working examples, what one `site.json` and the
+published SDK render. The landing is also the place where the SDK's motion
+options are explored as one coherent system. Only what 0.1.4 implements.
+Nothing invented, nothing faked, no SDK changes.
 
-## Verified capability inventory (source: extracted tarball, 2026-12-21)
+## Decisions
 
-Verified in `dist/index.mjs` (`V1_COMPONENT_CONTRACTS`, 23 section types),
-`dist/index.d.ts` (document schemas), `dist/components/index.d.ts`,
-`dist/theme/index.d.ts`, `dist/deploy/index.d.ts`, `dist/render/index.d.ts`.
+These are final for this story.
 
-Section types (23): HeroCarousel, TextMedia, CtaBanner, MarkdownPage,
-EventGrid, RadarSection, FaqAccordion, AlbumGrid, MembersGrid, MenuList,
-MenuDisplay, LunchSection, MediaGallery, PhotoGallery, ContactTabs,
-ContactTabsAdvanced, SectionDialog, ContactSection, ContactSectionConnected,
-DeclaredForm, SiteFooter, FloatingContact, StructuredData. All top-level
-props optional; nested required fields per contract.
+| Topic | Decision |
+|---|---|
+| Location | The landing is this site. It replaces the current home in the root `site.json`; the current TextMedia plus CtaBanner page goes away. |
+| Structure | A short home with anchors, plus Sections, Interactions, Playground, Forms, Start and Motion as menu routes. Depth comes from tabs, dialogs and show-more, not from long pages. |
+| Language | English only. |
+| Forms | The disabled static state with its notice is the demo. No host API, no fake success, no toast without a host. |
+| Contact | One `mailto:` link to the organization's public contact address, with the mail icon. Until the maintainer supplies the address in review, the document carries the placeholder `mailto:CONTACT_ADDRESS_PLACEHOLDER@example.com`. No messaging app and no phone icon. |
+| Dock | Out of scope. |
+| Gaps | Anything that does not render in a static site becomes an issue in this repository and the page shows nothing in its place. |
+| Images | Synthetic or generated only, no real people or brands. WebP, longest side at most 1600 px, at most 300 KB per file, metadata stripped. |
+| Preview | Local preview per pull request: the build output served on 127.0.0.1 under `/sdk-hello-world/`, with screenshots at 1440 and 390 attached. GitHub Pages publishes from main only. |
+| Roles | The contributing agent implements; the maintainer reviews and merges. |
 
-Site document: `site` (title, locale, timeZone, description, keywords,
-image, nav, menuLinks, menuLabel, closeLabel, logo, footer, notFound,
-colors, theme, jsonLd, robotsDisallow, robotsExtra, baseUrl, host) and
-`tenant` (tenantId, name, features, layouts with slots, pages with route,
-layoutId, sections, feature, seo). Section envelope: id, type, slot, props,
-feature, binding, surface. Layout slots: main by default; footer for
-SiteFooter/FloatingContact; header for StructuredData.
+## Verified facts
 
-Theming: `site.colors` overrides (8 base keys plus accent2 trio);
-`site.theme.surfaces` (primary, secondary, dark, light) selected per section
-via `surface`; `site.theme.fonts` heading/body stacks; `fontFaces` and
-`background`/`pageBackgrounds` exist in schema but need asset bytes supplied
-through the render input, with no CLI surface found — out of scope below.
+Checked on 2026-12-22 against the installed package
+(`node_modules/@botanarede/sdk/dist`, version 0.1.4) and against a real
+`botanarede build --base-path /sdk-hello-world/` of a throwaway document,
+loaded in headless Chromium. Paths below are relative to `dist/`.
 
-Behavior/animation, honestly: 8 behavior kinds are typed, but the rendered
-engine ships no handlers, so dispatched behaviors are no-ops in a static
-site. The only real animation is the HeroCarousel crossfade (opacity 0.5s
-ease-in-out, autoplay default 5000ms, paused under prefers-reduced-motion).
-There are no declarative animation, transition, reveal, or parallax props.
-Interactive pieces that work locally in the browser: FaqAccordion expand,
-ContactTabs/ContactTabsAdvanced tab switching with hash, SectionDialog modal
-with hash, MenuDisplay page navigation and fullscreen, MediaGallery dialog,
-PhotoGallery initial count, header mobile menu sheet.
+### Nested sections
 
-Forms, honestly: ContactSection submit needs a host callback and does
-nothing in a static render; ContactSectionConnected only shows a toast;
-DeclaredForm needs a host API for its field definitions and submission.
-The landing shows their visuals and states; real submission is out of scope.
+- `render/index.mjs:6420-6442`: `renderSections` renders any type present
+  in the runtime component map, inside a per-section error boundary. An
+  unknown type yields a per-section render error. Nested sections are plain
+  config: no feature gate and no binding.
+- ContactTabs renders nested sections in its panels
+  (`components/index.mjs:754`). Build check: a nested TextMedia and a nested
+  MarkdownPage both rendered.
+- SectionDialog renders nested sections (`components/index.mjs:3618`).
+  Build check: the trigger opened a dialog holding a nested TextMedia and a
+  nested PhotoGallery.
+- ContactTabsAdvanced renders only the `content` string of a tab
+  (`components/index.mjs:3150`); `sections` on its tabs are ignored. Build
+  check: nested sections did not appear. Recorded as a gap.
+- Tab sync works in a static site: two ContactTabsAdvanced with the same
+  `tabGroupId` switched together on one click
+  (`components/index.mjs:3039-3061`).
 
-Data bindings: collection/document bindings with query (limit, orderBy,
-orderDirection, where ops) exist in schema; in a static build with no host
-data source, sections must render from inline `props.items` where supported.
-Binding-driven rendering is demonstrated only if the build proves it with
-synthetic local data; otherwise it is recorded as a gap, not faked.
+### MarkdownPage
 
-Deploy/CLI: `botanarede build` renders site.json to out/ (index per route,
-404.html, robots.txt, sitemap.xml, cms-release.json); `botanarede dev`
-serves locally with rebuild on site.json change; deploy planning is pure
-(githubPagesAdapter, gaps reported). No hosted PR preview exists.
+- The body comes from `props.content` (`components/index.mjs:1760`) and is
+  rendered through the engine's markdown renderer
+  (`components/index.mjs:1778`, `render/index.mjs:7109-7116`).
+- Build check: a fenced block rendered as
+  `<pre><code class="language-json">` with no raw fence left in the page,
+  both at top level and nested in a tab. The motion showcase can therefore
+  state each configuration in a code block.
 
-Out of scope (unverified or not declarative): fontFaces/background assets via
-CLI, DeclaredForm submission, ContactSection submission, behavior handlers,
-animation props beyond the carousel crossfade, dead props (EventGrid.columns,
-EventGrid.theme, RadarSection.columns), props read by runtime but outside
-contracts (MarkdownPage.content and friends) unless a build proves them.
+### Fixed and default labels
 
-## Isolation and test link
+- PhotoGallery: the reveal button text is fixed, "Show more"
+  (`components/index.mjs:2394`).
+- MenuDisplay: `fullscreenLabel` defaults to "Fullscreen"
+  (`components/index.mjs:2133`); `frontLabel` and `backLabel` default to
+  "Show Front" and "Show Back" (`components/index.mjs:2255`).
+- MembersGrid: `instrument` is printed as a plain text line under the name
+  (`components/index.mjs:1967`), so it can hold any short role.
+- AlbumGrid: `viewLabel` defaults to "View album" and `previewLabel` to
+  "Preview" (`components/index.mjs:3387-3388`).
 
-- Implementation happens on one dedicated branch, `feat/botanarede-landing`,
-  based on main. Main and every other repository stay untouched. One atomic
-  commit per task, one task at a time, in order.
-- The landing lives in its own document, `landing/site.json`, plus a small
-  `landing/` folder for synthetic assets if needed, so the existing
-  hello-world site.json is never modified. Build output goes to a separate
-  folder (`botanarede build --output landing-out` from the landing folder).
-- Per-task public link: not possible with current infrastructure (Pages
-  deploys main only, no PR preview, no workflow changes without owner
-  approval). Closest testable alternative, used by every task: run
-  `botanarede dev` in `landing/` and open the local preview, or build and
-  serve `landing-out/` with any static server. Each task ends with the exact
-  command and the screenshot/print checklist. If the owner later approves a
-  preview workflow or a dedicated Pages path, tasks gain a public link
-  without changing content.
+### Forms
 
-## Non-goals
+- ContactSectionConnected without a host API renders its fields and submit
+  button disabled, with the notice "This form is not available yet."
+  (`components/index.mjs:2723`). Build check confirmed.
+- DeclaredForm without a host API renders only an alert with the text
+  "No API for this page" (`render/index.mjs:1974`, `render/index.mjs:6832`).
+  Recorded as a gap; the landing does not place it.
 
-No SDK changes. No new dependencies beyond the vendored tarball and zod.
-English only. No mentions of buyers or accounts of any kind. Synthetic data
-only (example.com, invented names and prices). No secrets, hosts, or
-account names. No workflow or settings changes.
+### Feature filter, bindings, inline items
+
+- A section whose `feature` is off or undeclared is left out, with a
+  `SECTION_DISABLED` diagnostic (`render/index.mjs:163`). Build check
+  confirmed.
+- A page whose `feature` is off renders with an empty main
+  (`render/index.mjs:139`), but its HTML file is still written and it stays
+  in `sitemap.xml`, which filters only `noindex` (`render/index.mjs:1934`).
+  Recorded as a gap; the landing does not rely on page gates.
+- A section with a `binding` and no public data declaration fails the build
+  with `binding_not_public`. Recorded as a gap; every collection on the
+  landing uses inline props.
+- RadarSection renders inline `items`. Build check confirmed.
+
+### Motion
+
+- Tokens (`motion/index.mjs:4-11`): durations fast 120 ms, base 200 ms,
+  slow 320 ms; easings standard `cubic-bezier(0.2,0,0,1)`, enter
+  `cubic-bezier(0,0,0,1)`, exit `cubic-bezier(0.3,0,1,1)`. They are fixed by
+  the SDK and are not set from `site.json`.
+- `site.theme.motion: "standard"` sets `data-cms-motion` on `<html>`
+  (`render/index.mjs:7251`) and turns on hover and press, sheet, dialog,
+  accordion and tab-panel transitions (`motion/index.mjs:50-55`).
+- `reveal: "fade" | "rise"` wraps the section in `data-cms-reveal`
+  (`render/index.mjs:6464`). The reveal is scroll-driven:
+  `animation-timeline: view()` with range `entry 0% entry 60%`
+  (`motion/index.mjs:63`), inside `@supports (animation-timeline: view())`
+  and `prefers-reduced-motion: no-preference`, with a print reset
+  (`render/index.mjs:929`). There is no per-section duration, delay, easing
+  or stagger.
+- Page transitions: `@view-transition { navigation: auto }` over the base
+  duration, under `prefers-reduced-motion: no-preference`
+  (`render/index.mjs:923`). Site-wide, not per page.
+- HeroCarousel: `transition` fade, slide or none, `interval`, `autoplay`,
+  and a pause and play button.
+- Under `prefers-reduced-motion: reduce` all three durations become 0 ms.
+
+### Static assets
+
+- `botanarede build` writes only what the engine renders; it does not copy
+  local image files. Root-relative URLs in the document get the base path
+  prefix (`render/index.mjs:1681-1733`).
+- Consequence: WebP files need one copy step after the build. This story
+  adds `scripts/copy-assets.mjs` (copies `assets/` to `out/assets/`, Node
+  built-ins only) and appends it to the `build` script, next to the existing
+  `scripts/version.mjs` step. The document then references
+  `/assets/<file>`. This is the only change outside `site.json`, `assets/`
+  and the smoke check.
+
+## Site map
+
+| Route | Menu label | Purpose |
+|---|---|---|
+| `/` | Home | Hero, what it is, three anchored highlights, link cards to each detail page, call to action. |
+| `/sections` | Sections | Content, collection and media section types, grouped in ContactTabs with nested sections. |
+| `/interactions` | Interactions | Menu sheet, accordion, tabs with hash, dialogs, carousel controls, gallery show-more, menu viewer. |
+| `/playground` | Playground | Two tab groups that switch together, each tab pairing a rendered example with its declaration in a code block. |
+| `/forms` | Forms | The contact form in its honest static state and what a host adds. |
+| `/start` | Start | Install, `init`, `dev`, `build`, and where to go next. |
+| `/motion` | Motion | Named motion configurations side by side. |
+
+Chrome on every page: header with nav and mobile menu sheet, SiteFooter,
+FloatingContact with the mail icon and the placeholder `mailto:` link,
+StructuredData in the header slot.
+
+## Motion system
+
+One rhythm for the whole site, using only what 0.1.4 declares:
+
+- `site.theme.motion: "standard"` everywhere; page transitions come with it.
+- Reveal vocabulary: `rise` for a section that opens a topic (a heading
+  block or a hero follow-up), `fade` for the sections that continue it,
+  none for chrome, forms and anything above the fold. Never two `rise`
+  sections in a row.
+- Carousel: `slide` only where the slides are a sequence, `fade` where they
+  are alternatives; interval at least 6000 ms; pause button always present.
+- No motion is added by hand: no custom CSS, no script.
+
+The Motion page shows at least three named configurations, each a group of
+sections with its own settings and a MarkdownPage code block that states
+them:
+
+| Name | Reveal | Carousel | Use |
+|---|---|---|---|
+| Calm | fade only | fade, 8000 ms | Reading pages. |
+| Standard | rise to open, fade to continue | fade, 6000 ms | The site default. |
+| Lively | rise on every other section | slide, 6000 ms | Short promotional pages. |
+| Still | none (reference) | none, autoplay off | What `motion: "none"` and reduced motion look like. |
+
+Always: content readable without JavaScript, under
+`prefers-reduced-motion` and in print; no layout shift.
+
+Effects that 0.1.4 does not declare (parallax, scrubbed timelines across
+elements, sticky choreography, linked counters, reveal stagger and
+per-section timing) are not built here. Each becomes a proposal issue in
+`botanarede/sdk` titled "Motion proposal: <name>", with the desired
+declaration shape, the CSS mechanism, the reduced-motion and no-JavaScript
+fallback, and a short demo description.
 
 ## Tasks
 
-Each task: one atomic commit `feat(landing): <task title>`, files under
-`landing/` only unless stated, validation by screenshot/print plus the local
-preview command `cd landing && botanarede dev` (or build + static serve).
+One pull request per task, in this order, each on a branch
+`agent/14-<slug>` from main. Each starts only after the previous one is
+merged.
 
-### Task 1 — Scaffold and site chrome
-Goal: landing document that builds, with header, nav, footer, floating
-contact. Files: create `landing/site.json`, `landing/package.json` (scripts
-mirroring the root consumer, SDK from the same vendored tarball path).
-Declarative inputs: site title/description/locale en/timeZone, nav,
-menuLinks, menuLabel/closeLabel, logo, colors (8 base + accent2), layouts
-with main/footer/header slots, one page route /, SiteFooter props
-(brandName, tagline, quickLinks, social, hours, about, location),
-FloatingContact (href, label, icon mail).
-Acceptance: build passes; screenshot shows sticky header with nav, footer
-with links/social/hours, floating button bottom-right; mobile width shows
-menu button opening the sheet with menuLinks.
+Checks for every pull request: `pnpm install --frozen-lockfile`,
+`pnpm build` and `pnpm smoke` exit 0; `pnpm deploy-plan` reports no gaps;
+local preview under `/sdk-hello-world/` with screenshots at 1440 and 390;
+no console errors and no failed requests; every image at most 300 KB.
 
-### Task 2 — HeroCarousel with crossfade
-Goal: the one true animation, front and center. Files: `landing/site.json`.
-Inputs: HeroCarousel slides (desktopImage, mobileImage, alt, caption),
-overlay (title, tagline, ctaLabel, ctaHref, align), height, autoplay,
-interval, arrows, prev/next labels. Images: synthetic placeholder URLs or
-local SVG assets under `landing/assets/`.
-Acceptance: screenshot at two moments shows different slides mid-crossfade;
-arrows navigate; with prefers-reduced-motion emulated, autoplay pauses and
-slides switch without fade. Print checklist names overlay text visible.
+### Task 1 — Home and chrome (`agent/14-home`)
 
-### Task 3 — TextMedia and CtaBanner, surfaces
-Goal: content sections on contrasting surfaces. Files: `landing/site.json`.
-Inputs: site.theme.surfaces primary/dark/light; TextMedia heading,
-paragraphs, image, imagePosition left and right (two instances), tags,
-links; CtaBanner title, lines, image, ctaLabel, ctaHref; section surface
-primary, dark, light.
-Acceptance: screenshot shows alternating image sides and three visibly
-different surface backgrounds with readable contrast; tags and links render.
+Files: `site.json`, `assets/`, `scripts/copy-assets.mjs`, `package.json`
+(build script only), `scripts/smoke.mjs` (expected home text), `README.md`
+(only if the run steps change).
+Content: site title, description, colors, surfaces, nav and menu links;
+home with HeroCarousel, TextMedia, anchored highlights, link cards,
+CtaBanner; SiteFooter, FloatingContact, StructuredData. Routes that are not
+built yet stay out of the nav until their task lands.
+Acceptance: the old home is gone; header, footer and floating contact
+render on desktop and mobile; the menu sheet opens; hero images load from
+`/sdk-hello-world/assets/`; smoke asserts the new home heading.
 
-### Task 4 — EventGrid and RadarSection
-Goal: date-driven collections with synthetic items. Files: `landing/site.json`.
-Inputs: EventGrid heading, items (title, date, time, image, description,
-location, link), emptyMessage, ticketLabel, locale, timeZone, moreLink;
-RadarSection heading, limit, emptyMessage with inline data if the build
-supports it, otherwise record the gap in the task notes.
-Acceptance: screenshot shows event cards with formatted dates; empty state
-variant (second page or feature-gated section, Task 11) shows emptyMessage.
+### Task 2 — Sections (`agent/14-sections`)
 
-### Task 5 — FaqAccordion and StructuredData
-Goal: accordion interaction plus JSON-LD. Files: `landing/site.json`.
-Inputs: FaqAccordion heading, items question/answer; StructuredData in
-header slot (type Event, schemaData synthetic); site jsonLd entry.
-Acceptance: screenshot shows one answer expanded, others collapsed; page
-source contains FAQPage and Event JSON-LD blocks.
+Files: `site.json`, `assets/`.
+Content: TextMedia (both image sides), CtaBanner, MarkdownPage, EventGrid,
+RadarSection with inline items, AlbumGrid, MembersGrid, MenuList,
+LunchSection, MediaGallery, grouped in ContactTabs panels with nested
+sections; surfaces primary, secondary, dark and light in use.
+Acceptance: every listed type renders with synthetic content; each tab
+shows its nested sections; no render error boxes.
 
-### Task 6 — AlbumGrid, MembersGrid, PhotoGallery
-Goal: people and photo grids. Files: `landing/site.json`.
-Inputs: AlbumGrid items (name, date, cover, link, order), viewLabel,
-previewLabel; MembersGrid members (name, instrument, photo, instagram);
-PhotoGallery sections with images (src, alt, thumb), initialVisibleCount,
-columns.
-Acceptance: screenshot shows album covers with labels, member cards, photo
-grid truncated to initialVisibleCount with a way to reveal the rest.
+### Task 3 — Interactions (`agent/14-interactions`)
 
-### Task 7 — MenuList and MenuDisplay
-Goal: priced list with tabs and a paged menu viewer. Files: `landing/site.json`.
-Inputs: MenuList items (group, name, price, origin, description, image,
-order), tabs, tabField, currency, locale, showImages, showDescription;
-MenuDisplay pages (front, back, label), frontLabel, backLabel,
-fullscreenLabel.
-Acceptance: screenshot shows prices formatted in the chosen currency, tab
-switch changes items; MenuDisplay flips front/back and fullscreen opens.
+Files: `site.json`, `assets/`.
+Content: FaqAccordion, ContactTabs with hash, SectionDialog with nested
+sections and hash, HeroCarousel with arrows, dots and pause, PhotoGallery
+with show-more, MenuDisplay with flip and fullscreen, AlbumGrid preview.
+Dialogs are the components' own; no behaviour dispatch for dialogs or
+fullscreen media.
+Acceptance: each interaction works by mouse and keyboard; focus returns to
+the trigger when a dialog closes; the page reads in order without
+JavaScript.
 
-### Task 8 — LunchSection and MediaGallery
-Goal: video and gallery dialogs. Files: `landing/site.json`.
-Inputs: LunchSection heading, previewImage, videoUrl (synthetic sample file
-or embed), videoKind, galleryImages, info, links; MediaGallery items
-(title, poster, videoUrl).
-Acceptance: screenshot shows preview and gallery; clicking a MediaGallery
-item opens the dialog; video area renders without layout shift.
+### Task 4 — Playground (`agent/14-playground`)
 
-### Task 9 — ContactTabs, ContactTabsAdvanced, SectionDialog
-Goal: tabbed panels with nested sections and a hash-opened modal.
-Files: `landing/site.json`.
-Inputs: ContactTabs tabs with nested sections, defaultTab; ContactTabsAdvanced
-with tabGroupId; SectionDialog triggerLabel, title, closeLabel, prompt, hash,
-nested sections.
-Acceptance: screenshot shows active tab panel; URL hash selects the tab;
-opening the page with the dialog hash shows the modal; close returns focus.
+Files: `site.json`.
+Content: two ContactTabsAdvanced with the same `tabGroupId`, text content
+only (see the gap above); beside them, MarkdownPage code blocks with the
+declaration of each example; a ContactTabs group pairing rendered sections
+with their JSON.
+Acceptance: selecting a tab in one group selects it in the other; code
+blocks render as code; nothing on the page claims live editing.
 
-### Task 10 — Contact forms, honest states
-Goal: form visuals and their real static behavior. Files: `landing/site.json`.
-Inputs: ContactSection heading, email, location, fields (text, email, tel,
-textarea, required, placeholder), submitLabel; ContactSectionConnected same
-shape; DeclaredForm heading, submitLabel, successMessage, failureMessage
-only if it renders without a host API, otherwise documented as gap.
-Acceptance: screenshot shows both forms; connected form submit shows the
-toast; notes state plainly that no submission leaves the browser.
+### Task 5 — Forms (`agent/14-forms`)
 
-### Task 11 — Feature flags, second page, SEO and 404
-Goal: document-level capabilities. Files: `landing/site.json`.
-Inputs: tenant.features with one on, one off; section.feature and
-page.feature gates; second page route /about with seo description, keywords,
-image, noindex variant page; site keywords, image, robotsDisallow,
-robotsExtra, notFound title/message/homeLabel; MarkdownPage section.
-Acceptance: screenshot shows gated section present and gated page absent
-from output; sitemap.xml excludes the noindex page; robots.txt carries the
-rules; unknown route shows the custom 404; MarkdownPage renders or is
-recorded as a gap with build evidence.
+Files: `site.json`.
+Content: ContactSection with the mail link and the field set;
+ContactSectionConnected in its disabled static state with its notice; a
+short MarkdownPage on what a host API adds. No DeclaredForm.
+Acceptance: fields and submit are disabled with the notice visible; no
+success message or toast appears; the only contact route is the `mailto:`
+placeholder.
 
-### Task 12 — Theme proof: colors, fonts, deploy plan
-Goal: close the loop on theming and deploy readiness. Files:
-`landing/site.json`, `landing/README.md` (how to preview each task).
-Inputs: site.theme.fonts heading/body stacks; a colors variant commit
-showing accent2 in use; run deploy-plan against the landing output and
-record gaps (expected: none for cleanUrls/notFound on GitHub Pages).
-Acceptance: screenshot shows heading/body font stacks applied and accent2
-visible; deploy-plan output recorded in the task notes with zero gaps;
-README lists the preview command and the print checklist per task.
+### Task 6 — Start (`agent/14-start`)
 
-## Risks and open questions for the owner
+Files: `site.json`.
+Content: MarkdownPage with install and the four CLI commands in code
+blocks, FaqAccordion for first questions, CtaBanner to the public
+repository and the package page.
+Acceptance: commands match the SDK README for 0.1.4; every external link
+resolves.
 
-1. Public per-task link needs either a preview workflow or a dedicated
-   Pages path; both are owner decisions. Until then, local preview only.
-2. DeclaredForm and data bindings may not render meaningfully without a
-   host; tasks record gaps instead of faking them. Acceptable?
-3. Synthetic images: local SVG placeholders (self-contained) or external
-   placeholder URLs (prettier, third-party dependency)?
-4. Should the landing eventually replace the hello-world home page, or stay
-   an isolated test forever?
+### Task 7 — Motion showcase (`agent/14-motion`)
+
+Files: `site.json`, `assets/`.
+Content: the configurations in the table above, each with its code block;
+reveal applied across the other pages according to the motion system.
+Together with this task: the motion proposal issues in `botanarede/sdk`.
+Acceptance: at least three named configurations; with reduced motion
+emulated, with JavaScript off and in print preview every section is
+visible and nothing shifts; with `motion` removed from the theme no
+section animates.
+
+## Recorded gaps
+
+Each is an issue in this repository; the landing shows nothing in its
+place.
+
+1. DeclaredForm needs a host API and shows only an alert in a static site.
+2. Binding-driven sections fail the static build without a public data
+   declaration.
+3. ContactTabsAdvanced ignores nested sections in its tabs.
+4. A page disabled by its feature is still written and listed in the
+   sitemap.
+5. The build does not copy local image files to the output.
+
+## Non-goals
+
+No SDK changes. No new dependency. No host API. No workflow or settings
+changes. No real people, brands, customers, prices or metrics.
