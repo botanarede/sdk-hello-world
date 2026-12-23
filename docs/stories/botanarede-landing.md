@@ -1,16 +1,24 @@
-# Story: Botanarede landing v1 on SDK 0.1.4
+# Story: Botanarede landing v1 on the published SDK
 
-Status: proposed
+Status: approved
 Issue: #14
 Persona: Product Manager (story), Developer (tasks)
-SDK pin: `@botanarede/sdk` 0.1.4 from the npm registry, exact, unchanged
+SDK pin: the latest published `@botanarede/sdk` (0.1.5 or later) from the npm
+registry at implementation time, exact (`--save-exact`), unchanged during the
+story
+
+## Story
+
+As a developer evaluating Botanarede, I want one landing site that renders
+what a single `site.json` and the published SDK can do, so that I can judge
+the SDK from working examples instead of claims.
 
 ## Goal
 
 Turn this site into the Botanarede landing: a short home and a handful of
 detail pages that show, with working examples, what one `site.json` and the
 published SDK render. The landing is also the place where the SDK's motion
-options are explored as one coherent system. Only what 0.1.4 implements.
+options are explored as one coherent system. Only what the pinned SDK implements.
 Nothing invented, nothing faked, no SDK changes.
 
 ## Decisions
@@ -36,6 +44,29 @@ Checked on 2026-12-22 against the installed package
 (`node_modules/@botanarede/sdk/dist`, version 0.1.4) and against a real
 `botanarede build --base-path /sdk-hello-world/` of a throwaway document,
 loaded in headless Chromium. Paths below are relative to `dist/`.
+Line numbers are for 0.1.4; after the re-pin in Task 1 the implementer
+re-checks each fact against the installed version and corrects the story in
+the same pull request if one no longer holds.
+
+### SDK 0.1.5 notes
+
+Checked on 2026-12-23 against the SDK changelog for 0.1.5. Use these instead
+of inventing options:
+
+- `site.theme.layout.contentWidth` (integer px, 960 to 1600) puts the
+  sections in a centred column; header and footer stay full width.
+- EventGrid look props: `titleColor`, `cardTitleColor`, `cardTitleItalic`,
+  `ticketButton: "block"`, `moreLinkVariant: "button"`. EventGrid also shows
+  calendar, clock and map-pin icons before date, time and location.
+- One href scheme allowlist for every component and chrome link: `http`,
+  `https`, `mailto`, `tel` and relative links. The `mailto:` contact link
+  passes it.
+- `react-markdown` is an optional peer of `/render`: a page with a
+  MarkdownPage section fails to build without it. If the build reports it
+  missing, add it as a dependency in Task 1; that is the only allowed new
+  dependency.
+- 0.1.6 changes only operations and CLI behaviour (preview start and stop,
+  exact pin in `init`); nothing on the page depends on it.
 
 ### Nested sections
 
@@ -154,7 +185,8 @@ StructuredData in the header slot.
 
 ## Motion system
 
-One rhythm for the whole site, using only what 0.1.4 declares:
+One rhythm for the whole site, using only what the pinned SDK declares (the
+motion options are unchanged in 0.1.5):
 
 - `site.theme.motion: "standard"` everywhere; page transitions come with it.
 - Reveal vocabulary: `rise` for a section that opens a topic (a heading
@@ -179,7 +211,7 @@ them:
 Always: content readable without JavaScript, under
 `prefers-reduced-motion` and in print; no layout shift.
 
-Effects that 0.1.4 does not declare (parallax, scrubbed timelines across
+Effects that the pinned SDK does not declare (parallax, scrubbed timelines across
 elements, sticky choreography, linked counters, reveal stagger and
 per-section timing) are not built here. Each becomes a proposal issue in
 `botanarede/sdk` titled "Motion proposal: <name>", with the desired
@@ -200,20 +232,24 @@ no console errors and no failed requests; every image at most 300 KB.
 ### Task 1 — Home and chrome (`agent/14-home`)
 
 Files: `site.json`, `assets/`, `scripts/copy-assets.mjs`, `package.json`
-(build script only), `scripts/smoke.mjs` (expected home text), `README.md`
+(SDK pin and build script), `pnpm-lock.yaml`, `scripts/smoke.mjs` (expected home text), `README.md`
 (only if the run steps change).
-Content: site title, description, colors, surfaces, nav and menu links;
+Content: re-pin `@botanarede/sdk` from 0.1.4 to the latest published version,
+exact; site title, description, colors, surfaces, optional
+`site.theme.layout.contentWidth`, nav and menu links;
 home with HeroCarousel, TextMedia, anchored highlights, link cards,
 CtaBanner; SiteFooter, FloatingContact, StructuredData. Routes that are not
 built yet stay out of the nav until their task lands.
-Acceptance: the old home is gone; header, footer and floating contact
+Acceptance: `package.json` pins the latest published SDK exactly; the old
+home is gone; header, footer and floating contact
 render on desktop and mobile; the menu sheet opens; hero images load from
 `/sdk-hello-world/assets/`; smoke asserts the new home heading.
 
 ### Task 2 — Sections (`agent/14-sections`)
 
 Files: `site.json`, `assets/`.
-Content: TextMedia (both image sides), CtaBanner, MarkdownPage, EventGrid,
+Content: TextMedia (both image sides), CtaBanner, MarkdownPage, EventGrid
+(with its 0.1.5 look options where they fit),
 RadarSection with inline items, AlbumGrid, MembersGrid, MenuList,
 LunchSection, MediaGallery, grouped in ContactTabs panels with nested
 sections; surfaces primary, secondary, dark and light in use.
@@ -258,7 +294,7 @@ Files: `site.json`.
 Content: MarkdownPage with install and the four CLI commands in code
 blocks, FaqAccordion for first questions, CtaBanner to the public
 repository and the package page.
-Acceptance: commands match the SDK README for 0.1.4; every external link
+Acceptance: commands match the SDK README of the pinned version; every external link
 resolves.
 
 ### Task 7 — Motion showcase (`agent/14-motion`)
@@ -287,5 +323,6 @@ place.
 
 ## Non-goals
 
-No SDK changes. No new dependency. No host API. No workflow or settings
+No SDK changes. No new dependency, except `react-markdown` when the pinned
+SDK needs it for MarkdownPage (see the 0.1.5 notes). No host API. No workflow or settings
 changes. No real people, brands, customers, prices or metrics.
