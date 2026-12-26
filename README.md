@@ -18,7 +18,7 @@ This repository exists to:
   `botanarede` CLI.
 - The render engine embeds React/react-dom (server render + browser
   hydration). The consumer project declares only `@botanarede/sdk` and `zod`.
-- The SDK version is **pinned exactly** (currently `0.1.4`, from the npm
+- The SDK version is **pinned exactly** (currently `0.2.0`, from the npm
   registry). An SDK bump is a separate, reviewable PR, so the canary points
   at regressions precisely.
 
@@ -38,7 +38,7 @@ corepack pnpm dev     # serves locally for customization
 To move to another SDK version, in its own PR:
 
 ```bash
-corepack pnpm add --save-exact @botanarede/sdk@0.1.4
+corepack pnpm add --save-exact @botanarede/sdk@0.2.0
 ```
 
 Requirements: Node >= 22.12, pnpm 10.13.1 (via corepack).
