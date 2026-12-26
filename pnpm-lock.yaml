@@ -9,16 +9,16 @@ importers:
   .:
     dependencies:
       '@botanarede/sdk':
-        specifier: 0.1.4
-        version: 0.1.4(zod@4.6.7)
+        specifier: 0.2.0
+        version: 0.2.0(zod@4.6.7)
       zod:
         specifier: ^4.0.0
         version: 4.6.7
 
 packages:
 
-  '@botanarede/sdk@0.1.4':
-    resolution: {integrity: sha512-TjPntvq90CJGeOBB15EeH9wuAPD7TGBwjG3Y09eAKRJbi1oOIktFQ8RJhNWN+8qoB9FivNCp3mzobpea+xBeqw==}
+  '@botanarede/sdk@0.2.0':
+    resolution: {integrity: sha512-BT0zzW7lOyyDaR5kS43ZkZuU0ptwb+SmYSxeONb+cdhAPdCACcaSMApVEsAHUywdTeh3liJb9RA3JyMiNkr1RA==}
     engines: {node: '>=22.12'}
     hasBin: true
     peerDependencies:
@@ -45,7 +45,7 @@ packages:
 
 snapshots:
 
-  '@botanarede/sdk@0.1.4(zod@4.6.7)':
+  '@botanarede/sdk@0.2.0(zod@4.6.7)':
     dependencies:
       csstype: 3.2.4
       zod: 4.6.7

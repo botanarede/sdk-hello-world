@@ -13,7 +13,7 @@
     "stop": "botanarede stop"
   },
   "dependencies": {
-    "@botanarede/sdk": "0.1.4",
+    "@botanarede/sdk": "0.2.0",
     "zod": "^4.0.0"
   }
 }
